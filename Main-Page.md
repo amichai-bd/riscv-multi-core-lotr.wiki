@@ -3,6 +3,7 @@ The wiki will contain the documentation for the riscv-multi-core IP.
 
 The 3 Main components:
 ## Core  
+Full Core Wiki: `https://github.com/amichai-bd/riscv-multi-core/wiki/LOTR----Ring-Controller,-Fabric-&-Integration.`
 Writing in `Systemverilog `- in a "proccess agnostic" way. 
 Compliant for Simulation, FPGA , ASIC.
 - 5 stage pipeline Core.
@@ -10,6 +11,7 @@ Compliant for Simulation, FPGA , ASIC.
 - supporting the RV32I/E ISA.
  
 ## ring controller 
+Full ring contr Wiki: `https://github.com/amichai-bd/riscv-multi-core/wiki/LOTR----Ring-Controller,-Fabric-&-Integration.`
 Writing in `Systemverilog `- in a "proccess agnostic" way. 
 - Move data from cores to the Fabric (Ring) 
 - Move data from the Fabric (Ring) to the cores.
