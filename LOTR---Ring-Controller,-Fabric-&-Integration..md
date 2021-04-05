@@ -16,7 +16,6 @@ Try this ***
 adds line?
 *** 
 
-![example pic](![example_pic](https://user-images.githubusercontent.com/81047407/113587217-23079800-9637-11eb-9d41-9343881d50c9.jpg))
-===  
+![example_pic](https://user-images.githubusercontent.com/81047407/113587502-8a254c80-9637-11eb-9976-b83bd1072347.png)===  
 ---  
 
