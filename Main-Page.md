@@ -4,11 +4,11 @@ The wiki will contain the documentation for the riscv-multi-core IP.
 The 3 Main components:
 ## Core  
 Full Core Wiki: `https://github.com/amichai-bd/riscv-multi-core/wiki/GPC_4t---rv32i-e-Core-Design`  
-Writing in `Systemverilog `- in a "proccess agnostic" way. 
-Compliant for Simulation, FPGA , ASIC.
-- 5 stage pipeline Core.
-- 4 HW Threads. 
-- supporting the RV32I/E ISA.
+Writing in `Systemverilog`- in a "proccess agnostic" way.  
+Compliant for Simulation, FPGA , ASIC.  
+- 5 stage pipeline Core.  
+- 4 HW Threads.   
+- supporting the RV32I/E ISA.  
  
 ## ring controller 
 Full ring contr Wiki: `https://github.com/amichai-bd/riscv-multi-core/wiki/LOTR----Ring-Controller,-Fabric-&-Integration.`
