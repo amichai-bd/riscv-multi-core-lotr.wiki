@@ -1,5 +1,5 @@
-# Ring Controller, Fabric & Integration.  
-LOTR - Lord-Of-The-Ring
+# Ring Controller
+The basic ring component
 
 ## Place Holder
 - Place Holder
