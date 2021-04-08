@@ -2,7 +2,21 @@
 
 **General Description**
 
+**Core Interface**
 
+**Command Execution**
+
+**Ring Interface **
+
+**Command Completion**
+
+**Additional ordering and starvation issues **
+
+**System memory coherency**
+
+**General interface signals **
+
+**Integration requirements **
 
 ***
 Try this ***
