@@ -8,9 +8,18 @@ F2C stores transactions commands that received from the fabric ring interface to
 C2F stores transactions commands , that received from the core to the fabric . 
 when the core sends a read response ,it waits until the read response .
 
+![](https://ibb.co/syhct9Z)
+
 **Core Interface**
 The interface between the core and the RC is consisted from 4 parts : F2C->core , core->F2C , C2F->core , core->C2F . 
-read and write commands from the core sent through C2F -> core ,and getting response through 
+
+write commands from the core sent through C2F -> core ,and getting response through 
+read response commands from the core sent through core->F2C 
+
+
+
+
+
 
 
 **Command Execution**
@@ -35,3 +44,5 @@ adds line
 ![example_pic](https://user-images.githubusercontent.com/81047407/113587502-8a254c80-9637-11eb-9976-b83bd1072347.png)===  
 ---  
 
+
+***
