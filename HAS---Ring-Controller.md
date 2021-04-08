@@ -16,11 +16,17 @@ The interface between the core and the RC is consisted from 4 parts : F2C->core 
 in every cycle, transactions can be sent simultaneously to and from the core.
 Once F2C is full ,it raises a stall signal , which notify the core that F2C would not be able to receive new transactions from the core. 
 
-| Signal Name | Direction  | #2  |
+| Signal Name | Direction  | Description |
 | :-----: | :-: | :-: |
-| Seconds | 301 | 283 |
-| Seconds | 301 | 283 |
-| Seconds | 301 | 28sdsd3 |
+| core_to_C2F_valid | 301 | 283 |
+| core_to_C2F_cmd | 301 | 283 |
+| core_to_C2F_addr | 301 | 28sdsd3 |
+| core_to_C2F_data | 301 | 28sdsd3 |
+| core_to_C2F_addr | 301 | 28sdsd3 |
+| core_to_C2F_addr | 301 | 28sdsd3 |
+| core_to_C2F_addr | 301 | 28sdsd3 |
+| core_to_C2F_addr | 301 | 28sdsd3 |
+| core_to_C2F_addr | 301 | 28sdsd3 |
 
 **Command Execution**
 
