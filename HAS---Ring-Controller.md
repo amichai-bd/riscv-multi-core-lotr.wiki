@@ -13,13 +13,16 @@ when the core sends a read response ,it waits until the read response .
 **Core Interface**
 The interface between the core and the RC is consisted from 4 parts : F2C->core , core->F2C , C2F->core , core->C2F . 
 
-write commands from the core sent through C2F -> core ,and getting response through 
-read response commands from the core sent through core->F2C 
-
-
-
-
-
+each transcation will be sent only in its relavent port as described 
+ Number	DS	Attributes 
+84,434	Original	Males
+10,478	Original	Males , Eyeglasses
+118,165	Original	Females
+2,718	Original	Females , Eyeglasses
+158,045	Balanced	Males
+11,596	Balanced	Males , Eyeglasses
+147,712	Balanced 	Females
+4,889	Balanced	Females , Eyeglasses
 
 
 **Command Execution**
