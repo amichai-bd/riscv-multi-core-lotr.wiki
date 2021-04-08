@@ -17,6 +17,8 @@ each transcation will be sent only in its relavent port as described
 | Signal Name | Direction  | #2  |
 | :-----: | :-: | :-: |
 | Seconds | 301 | 283 |
+| Seconds | 301 | 283 |
+| Seconds | 301 | 28sdsd3 |
 
 **Command Execution**
 
