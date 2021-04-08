@@ -12,9 +12,10 @@ when the core sends a read response ,it waits until the read response .
 ![pic](https://ibb.co/syhct9Z)
 
 **Core Interface**
-The interface between the core and the RC is consisted from 4 parts : F2C->core , core->F2C , C2F->core , core->C2F . 
+The interface between the core and the RC is consisted from 4 parts : F2C->core , core->F2C , C2F->core , core->C2F .
+in every cycle, transactions can be sent simultaneously to and from the core.
+Once F2C is full ,it raises a stall signal , which notify the core that F2C would not be able to receive new transactions from the core. 
 
-each transcation will be sent only in its relavent port as described 
 | Signal Name | Direction  | #2  |
 | :-----: | :-: | :-: |
 | Seconds | 301 | 283 |
@@ -35,13 +36,6 @@ each transcation will be sent only in its relavent port as described
 
 **Integration requirements **
 
-***
-Try this ***
-adds line
-*** 
-
-![example_pic](https://user-images.githubusercontent.com/81047407/113587502-8a254c80-9637-11eb-9976-b83bd1072347.png)===  
----  
 
 
 ***
