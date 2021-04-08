@@ -5,11 +5,11 @@ The 3 main components:
 ## Core  
 Core HAS: [rv32i/e-Core-Design](https://github.com/amichai-bd/riscv-multi-core/wiki/HAS--CORE--%7C-GPC_4T)  
 
-Writing in `Systemverilog`- in a "process agnostic" way.  
-Compliant for Simulation, FPGA, ASIC.  
+Writing in `Systemverilog`- in a "process agnostic" way - Compliant for Simulation, FPGA, ASIC.
 - 5 stage pipeline Core.  
 - 4 HW Threads.   
-- supporting the RV32I/E ISA.  
+- Supporting the RV32I/E ISA.  
+- continues Memory for I_MEM, D_MEM and MMIO_CR
  
 ## ring controller 
 ring_ctrl HAS: [LOTR-Ring-Controller-Fabric-&-Integration](https://github.com/amichai-bd/riscv-multi-core/wiki/HAS--RING_CTRL-%7C--name_place_holder)  
