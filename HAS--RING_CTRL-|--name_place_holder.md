@@ -26,6 +26,7 @@ Once F2C or C2F are full ,they raises a stall signal , which notify the core tha
 | core_to_C2F_cmd  | Input | Command type -  Read=0 , Write=1 |
 | core_to_C2F_addr[ADDR_WIDTH-1:0] | Input | Request address  |
 | core_to_C2F_data[DATA_WIDTH-1:0] | Input | Write request data |
+|       |      |       |
 | core_to_C2F_addr | Input | 28sdsd3 |
 | core_to_C2F_addr | Input | 28sdsd3 |
 | core_to_C2F_addr | Input | 28sdsd3 |
