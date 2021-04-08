@@ -1,19 +1,19 @@
 # Welcome to the riscv-multi-core wiki!
 The wiki will contain the documentation for the riscv-multi-core IP.
 
-The 3 Main components:
+The 3 main components:
 ## Core  
-Full Core Wiki: [rv32i/e-Core-Design](https://github.com/amichai-bd/riscv-multi-core/wiki/GPC_4t---rv32i-e-Core-Design)  
+Core HAS: [rv32i/e-Core-Design](https://github.com/amichai-bd/riscv-multi-core/wiki/HAS--CORE--%7C-GPC_4T)  
 
-Writing in `Systemverilog`- in a "proccess agnostic" way.  
-Compliant for Simulation, FPGA , ASIC.  
+Writing in `Systemverilog`- in a "process agnostic" way.  
+Compliant for Simulation, FPGA, ASIC.  
 - 5 stage pipeline Core.  
 - 4 HW Threads.   
 - supporting the RV32I/E ISA.  
  
 ## ring controller 
-Full ring contr Wiki: [LOTR-Ring-Controller-Fabric-&-Integration](https://github.com/amichai-bd/riscv-multi-core/wiki/LOTR----Ring-Controller,-Fabric-&-Integration.)
-Writing in `Systemverilog `- in a "proccess agnostic" way. 
+ring_ctrl HAS: [LOTR-Ring-Controller-Fabric-&-Integration](https://github.com/amichai-bd/riscv-multi-core/wiki/HAS--RING_CTRL-%7C--name_place_holder)  
+Writing in `SystemVerilog `- in a "process agnostic" way. 
 - Move data from cores to the Fabric (Ring) 
 - Move data from the Fabric (Ring) to the cores.
 - Handelse coherency, starvation, Deadlocks.
