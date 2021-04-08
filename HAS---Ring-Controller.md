@@ -1,6 +1,14 @@
 # Ring Controller
 
 **General Description**
+The Ring Controller process and schedule read and write requests between its core and its fabric ring interface .
+The RC have two buffers named F2C and C2F - each of them support up to four transactions requests .
+Transactions can be - read request from the ring interface , read response , write request.
+F2C stores transactions commands that received from the fabric ring interface to the core .
+C2F stores transactions commands , that received from the core to the fabric . 
+when the core sends a read response ,it waits until the read response .
+
+
 
 **Core Interface**
 
