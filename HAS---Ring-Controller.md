@@ -1,14 +1,7 @@
 # Ring Controller
-The basic ring component
 
-## Place Holder
-- Place Holder
-- Place Holder
+**General Description**
 
-Example:
-> Content  
-> More content  
-> A little More
 
 
 ***
