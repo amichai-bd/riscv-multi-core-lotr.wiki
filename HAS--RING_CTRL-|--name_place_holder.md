@@ -27,11 +27,22 @@ Once F2C or C2F are full ,they raises a stall signal , which notify the core tha
 | core_to_C2F_addr[ADDR_WIDTH-1:0] | Input | Request address  |
 | core_to_C2F_data[DATA_WIDTH-1:0] | Input | Write request data |
 |       |      |       |
-| core_to_C2F_addr | Input | 28sdsd3 |
-| core_to_C2F_addr | Input | 28sdsd3 |
-| core_to_C2F_addr | Input | 28sdsd3 |
-| core_to_C2F_addr | Input | 28sdsd3 |
-| core_to_C2F_addr | Input | 28sdsd3 |
+| C2F_to_ring_valid| Input | new transaction indication |
+| C2F_to_ring_cmd  | Input | Command type -  Read=0 , Write=1 |
+| C2F_to_ring_addr[ADDR_WIDTH-1:0] | Input | Request address  |
+| C2F_to_ring_data[DATA_WIDTH-1:0] | Input | Write request data |
+| C2F_to_ring_stall | Input | Disable the core from sending more commands |
+|   |   |   |
+| core_to_F2C_valid| Input | new transaction indication |
+| core_to_F2C_cmd  | Input | Command type -  Read=0 , Write=1 |
+| core_to_F2C_addr[ADDR_WIDTH-1:0] | Input | Request address  |
+| core_to_F2C_data[DATA_WIDTH-1:0] | Input | Write request data |
+|   |   |   |
+| F2C_to_ring_valid| Input | new transaction indication |
+| F2C_to_ring_cmd  | Input | Command type -  Read=0 , Write=1 |
+| F2C_to_ring_addr[ADDR_WIDTH-1:0] | Input | Request address  |
+| F2C_to_ring_data[DATA_WIDTH-1:0] | Input | Write request data |
+| F2C_to_ring_stall | Input | Disable the core from sending more commands |
 
 **Command Execution**
 
