@@ -1,6 +1,6 @@
 # LOTR - Lord Of The Ring
 ## General-Description
-The LOTR IP that connects cores to a Ring Architecture 'Fabric' using the 'ring ctrl'
+The LOTR IP that connects the 'cores' to the 'Ring' Fabric using the 'ring_ctrl'
 
 ***  
 ## Main components:
