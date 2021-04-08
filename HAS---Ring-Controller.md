@@ -14,9 +14,12 @@ when the core sends a read response ,it waits until the read response .
 The interface between the core and the RC is consisted from 4 parts : F2C->core , core->F2C , C2F->core , core->C2F . 
 
 each transcation will be sent only in its relavent port as described 
-| Signal Name | Direction  | #2  |
+| Signal Name | Direction  | Description  |
 | :-----: | :-: | :-: |
 | Seconds | 301 | 283 |
+| Seconds | 301 | 283 |
+| Seconds | 301 | 283 |
+
 
 **Command Execution**
 
