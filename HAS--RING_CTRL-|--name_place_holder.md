@@ -4,7 +4,7 @@
 
 # Ring Controller
 
-**General Description**
+# **General Description**
 
 The Ring Controller process and schedule read and write requests between its core and its fabric ring interface .
 The RC have two buffers named F2C and C2F - each of them support up to four transactions requests .
@@ -15,7 +15,7 @@ when the core sends a read response ,it waits until the read response .
 
 ![pic](https://ibb.co/syhct9Z)
 
-**Core Interface**
+# **Core Interface**
 The interface between the core and the RC is consisted from 4 parts : F2C->core , core->F2C , C2F->core , core->C2F .
 in every cycle, transactions can be sent simultaneously to and from the core.
 Once F2C or C2F are full ,they raises a stall signal , which notify the core that they would not be able to receive new transactions from the core. 
@@ -44,17 +44,34 @@ Once F2C or C2F are full ,they raises a stall signal , which notify the core tha
 | F2C_to_ring_data[DATA_WIDTH-1:0] | Input | Write request data |
 | F2C_to_ring_stall | Input | Disable the core from sending more commands |
 
-**Command Execution**
+# **Command Execution**
 
-**Ring Interface **
+The request will be store in one from the four entries of the relevant buffer inside the controller pending execution on the ring. Requests comes from the core in C2F buffer and requests relevant to the core comes from the ring in F2C buffer.
+For write request from core to ring : send request on the ring.
+For write request from ring to core : send request to the core.
+For read request from core to ring : send request on the ring, wait for read response from the ring and send the relevant data to the core.
+For read requests from ring to core : send request to the core wait for read response from the core and send the data on the ring.
 
-**Command Completion**
+# **Ring Interface **
 
-**Additional ordering and starvation issues **
+# **Command Completion**
 
-**System memory coherency**
+Write requests are completed as soon as they are sent on the ring.
+Read requests that waits for data are held in the relevant buffer slot, until appropriate data respond with the wanted data from the ring, then the data & accordance address send to the core.
 
-**General interface signals **
+# **Additional ordering and starvation issues **
 
-**Integration requirements **
+1. Request should be sent on the ring in the order they come in from the core.
+2. Request from the ring should be execute in the core by the order they come in.
+3. Requests in the buffer should be commit to the core in the order they were sent.
+4. If more then one request can return data to the core they should be returned in the order they were sent from the core.
+5. The core will not send second read request to the same address.
+6. When C2F buffer filled, send a stall signal to the core.
+
+
+# **System memory coherency**
+
+# **General interface signals **
+
+# **Integration requirements **
 
