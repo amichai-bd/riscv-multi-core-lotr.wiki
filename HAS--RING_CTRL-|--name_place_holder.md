@@ -1,3 +1,7 @@
+
+
+
+
 # Ring Controller
 
 **General Description**
@@ -18,15 +22,15 @@ Once F2C is full ,it raises a stall signal , which notify the core that F2C woul
 
 | Signal Name | Direction  | Description |
 | :-----: | :-: | :-: |
-| core_to_C2F_valid | 301 | 283 |
-| core_to_C2F_cmd | 301 | 283 |
-| core_to_C2F_addr | 301 | 28sdsd3 |
-| core_to_C2F_data | 301 | 28sdsd3 |
-| core_to_C2F_addr | 301 | 28sdsd3 |
-| core_to_C2F_addr | 301 | 28sdsd3 |
-| core_to_C2F_addr | 301 | 28sdsd3 |
-| core_to_C2F_addr | 301 | 28sdsd3 |
-| core_to_C2F_addr | 301 | 28sdsd3 |
+| core_to_C2F_valid| Input | 283 |
+| core_to_C2F_cmd  | Input | 283 |
+| core_to_C2F_addr[ADDR_WIDTH-1:0] | Input | 28sdsd3 |
+| core_to_C2F_data[DATA_WIDTH-1:0] | Input | 28sdsd3 |
+| core_to_C2F_addr | Input | 28sdsd3 |
+| core_to_C2F_addr | Input | 28sdsd3 |
+| core_to_C2F_addr | Input | 28sdsd3 |
+| core_to_C2F_addr | Input | 28sdsd3 |
+| core_to_C2F_addr | Input | 28sdsd3 |
 
 **Command Execution**
 
@@ -42,6 +46,3 @@ Once F2C is full ,it raises a stall signal , which notify the core that F2C woul
 
 **Integration requirements **
 
-
-
-***
