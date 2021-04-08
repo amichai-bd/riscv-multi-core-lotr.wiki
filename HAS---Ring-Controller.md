@@ -26,7 +26,7 @@ each transcation will be sent only in its relavent port as described
 **Ring Interface **
 
 **Command Completion**
-shimi hamelech!!!!
+
 **Additional ordering and starvation issues **
 
 **System memory coherency**
