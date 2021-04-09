@@ -85,9 +85,23 @@ Read requests that waits for data are held in the relevant buffer slot, until ap
 7. When the RC gets a transaction that he cannot handle , whether he is not the addressee or its relevant buffer is full  , the incoming transaction will be forwarded immediately . 
 8. In order to certify progress , and to avoid deadlocks , it is necessary that at least one of every four cycles , would be invalid . [counting or not counting forwarding transactions - fixme] 
 
-# **System memory coherency**
-
 # **General interface signals**
 
+The ring controller operates by unified external synchronized clock that all the controllers units gets in the same time.
+the controller also receives a synchronous(FIXME) reset signal used to clear any requests in both of the buffers when the system powered up.
+
+| Signal Name | Direction  | Description |
+| :-----: | :-: | :-: |
+| CLK | Input | unified external synchronized clock signal |
+| reset  | Input | synchronous reset signal |
+
+
 # **Integration requirements**
+
+The ring controller is required to expose the number of request slots in F2C and C2F to its top level module.
+
+| parameter | Default value  | comment |
+| :-----: | :-: | :-: |
+| C2F_buffer_size | 4 X (size_of_request+size_of_response) | number of slots >= 4 and power of 2 |
+| F2C_buffer_size | 4 X (size_of_request+size_of_response) | number of slots >= 4 and power of 2 |
 
