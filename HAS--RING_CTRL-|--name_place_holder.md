@@ -19,6 +19,7 @@ when the core sends a read response ,it waits until the read response .
 The interface between the core and the RC is consisted from 4 parts : F2C->core , core->F2C , C2F->core , core->C2F .
 in every cycle, transactions can be sent simultaneously to and from the core. transactions will be sent to the core , if he is available to work . 
 Once F2C or C2F are full [fixme] ,they raises a stall signal , which notify the core that they would not be able to receive new transactions from the core. 
+The core interface supports transaction that are consisted from valid bit indicator , cmd type bit indicator , bits for address - relevant for both read and write requests , and 
 
 | Signal Name | Direction  | Description |
 | :-----: | :-: | :-: |
