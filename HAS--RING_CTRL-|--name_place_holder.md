@@ -52,7 +52,7 @@ For write request from ring to core : send request to the core.
 For read request from core to ring : send request on the ring, wait for read response from the ring and send the relevant data to the core.
 For read requests from ring to core : send request to the core wait for read response from the core and send the data on the ring.
 
-# **Ring Interface **
+# **Ring Interface**
 The RC communicate with other RC with the Ring Interface .The interface has two parts - The input bus and the output bus .the role of the RC is to manage all the transactions that crossing him ,according to the command execution rules we mentioned .
 
 | Signal Name | Direction  | Description |
@@ -73,7 +73,7 @@ The RC communicate with other RC with the Ring Interface .The interface has two 
 Write requests are completed as soon as they are sent on the ring.
 Read requests that waits for data are held in the relevant buffer slot, until appropriate data respond with the wanted data from the ring, then the data & accordance address send to the core.
 
-# **Additional ordering and starvation issues **
+# **Additional ordering and starvation issues**
 
 1. Request should be sent on the ring in the order they come in from the core.
 2. Request from the ring should be execute in the core by the order they come in.
@@ -85,7 +85,7 @@ Read requests that waits for data are held in the relevant buffer slot, until ap
 
 # **System memory coherency**
 
-# **General interface signals **
+# **General interface signals**
 
-# **Integration requirements **
+# **Integration requirements**
 
