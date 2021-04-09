@@ -17,8 +17,8 @@ when the core sends a read response ,it waits until the read response .
 
 # **Core Interface**
 The interface between the core and the RC is consisted from 4 parts : F2C->core , core->F2C , C2F->core , core->C2F .
-in every cycle, transactions can be sent simultaneously to and from the core.
-Once F2C or C2F are full ,they raises a stall signal , which notify the core that they would not be able to receive new transactions from the core. 
+in every cycle, transactions can be sent simultaneously to and from the core. transactions will be sent to the core , if he is available to work . 
+Once F2C or C2F are full [fixme] ,they raises a stall signal , which notify the core that they would not be able to receive new transactions from the core. 
 
 | Signal Name | Direction  | Description |
 | :-----: | :-: | :-: |
@@ -27,32 +27,46 @@ Once F2C or C2F are full ,they raises a stall signal , which notify the core tha
 | core_to_C2F_addr[ADDR_WIDTH-1:0] | Input | Request address  |
 | core_to_C2F_data[DATA_WIDTH-1:0] | Input | Write request data |
 |       |      |       |
-| C2F_to_ring_valid| Input | new transaction indication |
-| C2F_to_ring_cmd  | Input | Command type -  Read=0 , Write=1 |
-| C2F_to_ring_addr[ADDR_WIDTH-1:0] | Input | Request address  |
-| C2F_to_ring_data[DATA_WIDTH-1:0] | Input | Write request data |
-| C2F_to_ring_stall | Input | Disable the core from sending more commands |
+| C2F_to_ring_valid| Output | new transaction indication |
+| C2F_to_ring_cmd  | Output | Command type -  Read=0 , Write=1 |
+| C2F_to_ring_addr[ADDR_WIDTH-1:0] | Output | Request address  |
+| C2F_to_ring_data[DATA_WIDTH-1:0] | Output | Write request data |
+| C2F_to_ring_stall | Output | Disable the core from sending more commands |
 |   |   |   |
 | core_to_F2C_valid| Input | new transaction indication |
 | core_to_F2C_cmd  | Input | Command type -  Read=0 , Write=1 |
 | core_to_F2C_addr[ADDR_WIDTH-1:0] | Input | Request address  |
 | core_to_F2C_data[DATA_WIDTH-1:0] | Input | Write request data |
 |   |   |   |
-| F2C_to_ring_valid| Input | new transaction indication |
-| F2C_to_ring_cmd  | Input | Command type -  Read=0 , Write=1 |
-| F2C_to_ring_addr[ADDR_WIDTH-1:0] | Input | Request address  |
-| F2C_to_ring_data[DATA_WIDTH-1:0] | Input | Write request data |
-| F2C_to_ring_stall | Input | Disable the core from sending more commands |
+| F2C_to_ring_valid| Output | new transaction indication |
+| F2C_to_ring_cmd  | Output | Command type -  Read=0 , Write=1 |
+| F2C_to_ring_addr[ADDR_WIDTH-1:0] | Output | Request address  |
+| F2C_to_ring_data[DATA_WIDTH-1:0] | Output | Write request data |
+| F2C_to_ring_stall | Output | Disable the core from sending more commands |
 
 # **Command Execution**
 
-The request will be store in one from the four entries of the relevant buffer inside the controller pending execution on the ring. Requests comes from the core in C2F buffer and requests relevant to the core comes from the ring in F2C buffer.
+The request will be stored in one from the four entries of the relevant buffer inside the controller pending execution on the ring. Requests comes from the core in C2F buffer and requests relevant to the core comes from the ring in F2C buffer.
 For write request from core to ring : send request on the ring.
 For write request from ring to core : send request to the core.
 For read request from core to ring : send request on the ring, wait for read response from the ring and send the relevant data to the core.
 For read requests from ring to core : send request to the core wait for read response from the core and send the data on the ring.
 
 # **Ring Interface **
+The RC communicate with other RC with the Ring Interface .The interface has two parts - The input bus and the output bus .the role of the RC is to manage all the transactions that crossing him ,according to the command execution rules we mentioned .
+
+| Signal Name | Direction  | Description |
+| :-----: | :-: | :-: |
+| ring_input_valid | Input | new transaction indication |
+| ring_input_cmd  | Input | Command type -  Read=0 , Write=1 |
+| ring_input_addr[ADDR_WIDTH-1:0] | Input | Request address  |
+| ring_input_data[DATA_WIDTH-1:0] | Input | Write request data |
+|       |      |       |
+| ring_output_valid | Output | new transaction indication |
+| ring_output_cmd  | Output | Command type -  Read=0 , Write=1 |
+| ring_output_addr[ADDR_WIDTH-1:0] | Output | Request address  |
+| ring_output_data[DATA_WIDTH-1:0] | Output | Write request data |
+
 
 # **Command Completion**
 
