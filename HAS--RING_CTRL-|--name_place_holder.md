@@ -19,7 +19,7 @@ when the core sends a read response ,it waits until the read response .
 The interface between the core and the RC is consisted from 4 parts : F2C->core , core->F2C , C2F->core , core->C2F .
 in every cycle, transactions can be sent simultaneously to and from the core. transactions will be sent to the core , if he is available to work . 
 Once F2C or C2F are full [fixme] ,they raises a stall signal , which notify the core that they would not be able to receive new transactions from the core. 
-The core interface supports transaction that are consisted from valid bit indicator , cmd type bit indicator , bits for address - relevant for both read and write requests , and 
+The core interface supports transaction that are consisted from valid bit indicator , cmd type bit indicator , bits for address - relevant for both read and write requests , and from data bits for write requests .  
 
 | Signal Name | Direction  | Description |
 | :-----: | :-: | :-: |
@@ -79,10 +79,11 @@ Read requests that waits for data are held in the relevant buffer slot, until ap
 1. Request should be sent on the ring in the order they come in from the core.
 2. Request from the ring should be execute in the core by the order they come in.
 3. Requests in the buffer should be commit to the core in the order they were sent.
-4. If more then one request can return data to the core they should be returned in the order they were sent from the core.
-5. The core will not send second read request to the same address.
-6. When C2F buffer filled, send a stall signal to the core.
-
+4. If more then one request can return data to the core they should be returned in the order they were sent.
+5. The core will not send second read request to the same address , until it get responded to his first read request. 
+6. When C2F buffer full, send a stall signal to the core.
+7. When the RC gets a transaction that he cannot handle , whether he is not the addressee or its relevant buffer is full  , the incoming transaction will be forwarded immediately . 
+8. In order to certify progress , and to avoid deadlocks , it is necessary that at least one of every four cycles , would be invalid . [counting or not counting forwarding transactions - fixme] 
 
 # **System memory coherency**
 
