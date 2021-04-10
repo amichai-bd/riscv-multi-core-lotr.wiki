@@ -12,7 +12,7 @@ Writing in `Systemverilog`- in a "process agnostic" way - Compliant for Simulati
 - continues Memory for I_MEM, D_MEM and MMIO_CR
  
 ## ring controller 
-ring_ctrl HAS: [LOTR-Ring-Controller-Fabric-&-Integration](https://github.com/amichai-bd/riscv-multi-core/wiki/HAS--RING_CTRL-%7C--name_place_holder)  
+ring_ctrl HAS: [LOTR-Ring-Controller-Fabric-&-Integration](https://github.com/amichai-bd/riscv-multi-core/wiki/HAS--RING_CTRL-%7C--RC)  
 Writing in `SystemVerilog `- in a "process agnostic" way. 
 - Move data from cores to the Fabric (Ring) 
 - Move data from the Fabric (Ring) to the cores.
