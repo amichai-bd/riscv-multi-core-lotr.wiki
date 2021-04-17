@@ -1,9 +1,13 @@
 # Core Design - RV32I/E  
-GPC_4t - General Purpose Compute Unit with 4 phisical Threads
+GPC_4t - General Purpose Compute Unit with 4 physical Threads
 
 ## RISC-V Backgound
-RISC-V is an open-source instruction set architecture (ISA) based on established reduced instruction set computer (RISC) principles.
+RISC-V is an open-source base-integer instruction set architecture (ISA) based on established reduced instruction set computer (RISC) principles.
+The project began in 2010 at the University of California, Berkeley along with many volunteer contributors not affiliated with the university. It was originally designed to support computer architecture research and education but eventually in nowadays used for industry and many other uses.
 
+
+## Fantastic-4 General Description
+kk
 
 ## Risc-V Backgound
 - Place Holder
