@@ -20,14 +20,14 @@ bla bla bla
 | :-----: | :-: |
 | ADD | performs addition of rs1 and rs2 |
 | SUB |  performs the subtraction of rs2 from rs1 |
-| SSL | Input |
+| SSL | perform logical left shift on the value in rs1 by the amount held in the lower 5 bits of rs2.|
+| SRL | perform logical right shift on the value in rs1 by the amount held in the lower 5 bits of rs2.|
+| SRA | perform arithmetic right shift on the value in rs1 by the amount held in the lower 5 bits of rs2.|
 | SLT | signed compares respectively, writing 1 to rd if rs1 < rs2, 0 otherwise |
 | SLTU | unsigned compares respectively, writing 1 to rd if rs1 < rs2, 0 otherwise |
-| XOR | Input |
-| SRL | Input |
-| SRA | Input |
-| OR | Input |
-| AND | Input |
+| XOR |  perform bitwise "Xor" operation|
+| OR |  perform bitwise "Or" operation|
+| AND |  perform bitwise "And" operation|
 
 
 ### I-Type
@@ -35,18 +35,18 @@ bla bla bla
 
 | instruction Name |  Description |
 | :-----: | :-: |
-| ADDI | Input |
-| SLTI | Input |
-| SLTIU | Input |
-| XORI | Input |
-| ORI | Input |
-| ADNI | Input |
-| JALR | Input |
-| LB | Input |
-| LH | Input |
-| LW | Input |
-| LBU | Input |
-| LBH | Input |
+| ADDI | performs addition of rs1 and immediate |
+| SLTI | places the value 1 in register rd if register rs1 is less than the immediate |
+| SLTIU | places the value 1 in register rd if register rs1 is less than the unsigned immediate |
+| XORI | perform bitwise "Xor" operation of rs1 and immediate|
+| ORI | perform bitwise "Or" operation of rs1 and immediate|
+| ADNI | perform bitwise "And" operation of rs1 and immediate |
+| JALR | jumps to the address stored in rs1 and store the address of the instruction following the jump in rd |
+| LB | loads a 8-bit value from memory into rd|
+| LH | loads a 16-bit value from memory into rd |
+| LW | loads a 32-bit value from memory into rd |
+| LBU | loads a 8-bit value from memory but then zero extends to 32-bits before storing in rd |
+| LHU | loads a 16-bit value from memory but then zero extends to 32-bits before storing in rd |
 
 ### S-Type
 bla bla bla
