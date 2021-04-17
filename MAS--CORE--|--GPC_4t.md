@@ -18,11 +18,11 @@ bla bla bla
 
 | instruction Name |  Description |
 | :-----: | :-: |
-| ADD | Input |
-| SUB | Input |
+| ADD | performs addition of rs1 and rs2 |
+| SUB |  performs the subtraction of rs2 from rs1 |
 | SSL | Input |
-| SLT | Input |
-| SLTU | Input |
+| SLT | signed compares respectively, writing 1 to rd if rs1 < rs2, 0 otherwise |
+| SLTU | unsigned compares respectively, writing 1 to rd if rs1 < rs2, 0 otherwise |
 | XOR | Input |
 | SRL | Input |
 | SRA | Input |
@@ -45,55 +45,39 @@ bla bla bla
 | LB | Input |
 | LH | Input |
 | LW | Input |
-
+| LBU | Input |
+| LBH | Input |
 
 ### S-Type
 bla bla bla
 
 | instruction Name |  Description |
 | :-----: | :-: |
-| ADD | Input |
-| SUB | Input |
-| SSL | Input |
-| SLT | Input |
-| SLTU | Input |
-| XOR | Input |
-| SRL | Input |
-| SRA | Input |
-| OR | Input |
-| AND | Input |
+| SB | Input |
+| SH | Input |
+| SW | Input |
+
 
 ### B-Type
 bla bla bla
 
 | instruction Name |  Description |
 | :-----: | :-: |
-| ADD | Input |
-| SUB | Input |
-| SSL | Input |
-| SLT | Input |
-| SLTU | Input |
-| XOR | Input |
-| SRL | Input |
-| SRA | Input |
-| OR | Input |
-| AND | Input |
+| BEQ | Input |
+| BNE | Input |
+| BLT | Input |
+| BGE | Input |
+| BLTU | Input |
+| BGEU | Input |
+
 
 ### U-Type
 bla bla bla
 
 | instruction Name |  Description |
 | :-----: | :-: |
-| ADD | Input |
-| SUB | Input |
-| SSL | Input |
-| SLT | Input |
-| SLTU | Input |
-| XOR | Input |
-| SRL | Input |
-| SRA | Input |
-| OR | Input |
-| AND | Input |
+| LUI | Input |
+| AUIPC | Input |
 
 
 ### J-Type
@@ -101,16 +85,7 @@ bla bla bla
 
 | instruction Name |  Description |
 | :-----: | :-: |
-| ADD | Input |
-| SUB | Input |
-| SSL | Input |
-| SLT | Input |
-| SLTU | Input |
-| XOR | Input |
-| SRL | Input |
-| SRA | Input |
-| OR | Input |
-| AND | Input |
+| JAL | Input |
 
 
 
