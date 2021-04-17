@@ -1,7 +1,7 @@
 # Core Design - RV32I/E  
 GPC_4t - General Purpose Compute Unit with 4 phisical Threads
 
-## Place Holder
+## Risc-V Backgound
 - Place Holder
 - Place Holder
 
