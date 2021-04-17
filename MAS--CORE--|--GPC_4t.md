@@ -18,10 +18,17 @@ bla bla bla
 
 | instruction Name |  Description |
 | :-----: | :-: |
-| core_to_C2F_valid| Input |
-| core_to_C2F_cmd  | Input |
-| core_to_C2F_addr[ADDR_WIDTH-1:0] | Input |
-| core_to_C2F_data[DATA_WIDTH-1:0] | Input |
+| ADD | Input |
+| SUB | Input |
+| SSL | Input |
+| SLT | Input |
+| SLTU | Input |
+| XOR | Input |
+| SRL | Input |
+| SRA | Input |
+| OR | Input |
+| AND | Input |
+
 |       |      |       |
 
 ### I-Type
