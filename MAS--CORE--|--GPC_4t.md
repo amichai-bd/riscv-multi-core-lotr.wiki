@@ -15,7 +15,6 @@ Additional features will be added if time permits. The design will be synthesize
 ## Supported Instructions
 ### R-Type
 
-
 | funct7 [31:25] |  rs2 [24:20] |  rs1[19:15] |  funct3[14:12] |  opcode [6:0] |
 | :-----: | :-: | :-: | :-: | :-: |
 
@@ -34,7 +33,9 @@ Additional features will be added if time permits. The design will be synthesize
 
 
 ### I-Type
-bla bla bla
+
+| imm[31:20] |  rs1[19:15] |  funct3[14:12] |  opcode [6:0] |
+| :----------------: | :-: | :-: | :-: |
 
 | instruction Name |  Description |
 | :-----: | :-: |
