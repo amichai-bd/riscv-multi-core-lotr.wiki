@@ -33,58 +33,84 @@ bla bla bla
 ### I-Type
 bla bla bla
 
-| Signal Name | Direction  | Description |
-| :-----: | :-: | :-: |
-| core_to_C2F_valid| Input | new transaction indication |
-| core_to_C2F_cmd  | Input | Command type -  Read=0 , Write=1 |
-| core_to_C2F_addr[ADDR_WIDTH-1:0] | Input | Request address  |
-| core_to_C2F_data[DATA_WIDTH-1:0] | Input | Write request data |
-|       |      |       |
+| instruction Name |  Description |
+| :-----: | :-: |
+| ADDI | Input |
+| SLTI | Input |
+| SLTIU | Input |
+| XORI | Input |
+| ORI | Input |
+| ADNI | Input |
+| JALR | Input |
+| LB | Input |
+| LH | Input |
+| LW | Input |
+
 
 ### S-Type
 bla bla bla
 
-| Signal Name | Direction  | Description |
-| :-----: | :-: | :-: |
-| core_to_C2F_valid| Input | new transaction indication |
-| core_to_C2F_cmd  | Input | Command type -  Read=0 , Write=1 |
-| core_to_C2F_addr[ADDR_WIDTH-1:0] | Input | Request address  |
-| core_to_C2F_data[DATA_WIDTH-1:0] | Input | Write request data |
-|       |      |       |
+| instruction Name |  Description |
+| :-----: | :-: |
+| ADD | Input |
+| SUB | Input |
+| SSL | Input |
+| SLT | Input |
+| SLTU | Input |
+| XOR | Input |
+| SRL | Input |
+| SRA | Input |
+| OR | Input |
+| AND | Input |
 
 ### B-Type
 bla bla bla
 
-| Signal Name | Direction  | Description |
-| :-----: | :-: | :-: |
-| core_to_C2F_valid| Input | new transaction indication |
-| core_to_C2F_cmd  | Input | Command type -  Read=0 , Write=1 |
-| core_to_C2F_addr[ADDR_WIDTH-1:0] | Input | Request address  |
-| core_to_C2F_data[DATA_WIDTH-1:0] | Input | Write request data |
-|       |      |       |
+| instruction Name |  Description |
+| :-----: | :-: |
+| ADD | Input |
+| SUB | Input |
+| SSL | Input |
+| SLT | Input |
+| SLTU | Input |
+| XOR | Input |
+| SRL | Input |
+| SRA | Input |
+| OR | Input |
+| AND | Input |
 
 ### U-Type
 bla bla bla
 
-| Signal Name | Direction  | Description |
-| :-----: | :-: | :-: |
-| core_to_C2F_valid| Input | new transaction indication |
-| core_to_C2F_cmd  | Input | Command type -  Read=0 , Write=1 |
-| core_to_C2F_addr[ADDR_WIDTH-1:0] | Input | Request address  |
-| core_to_C2F_data[DATA_WIDTH-1:0] | Input | Write request data |
-|       |      |       |
+| instruction Name |  Description |
+| :-----: | :-: |
+| ADD | Input |
+| SUB | Input |
+| SSL | Input |
+| SLT | Input |
+| SLTU | Input |
+| XOR | Input |
+| SRL | Input |
+| SRA | Input |
+| OR | Input |
+| AND | Input |
 
 
 ### J-Type
 bla bla bla
 
-| Signal Name | Direction  | Description |
-| :-----: | :-: | :-: |
-| core_to_C2F_valid| Input | new transaction indication |
-| core_to_C2F_cmd  | Input | Command type -  Read=0 , Write=1 |
-| core_to_C2F_addr[ADDR_WIDTH-1:0] | Input | Request address  |
-| core_to_C2F_data[DATA_WIDTH-1:0] | Input | Write request data |
-|       |      |       |
+| instruction Name |  Description |
+| :-----: | :-: |
+| ADD | Input |
+| SUB | Input |
+| SSL | Input |
+| SLT | Input |
+| SLTU | Input |
+| XOR | Input |
+| SRL | Input |
+| SRA | Input |
+| OR | Input |
+| AND | Input |
 
 
 
