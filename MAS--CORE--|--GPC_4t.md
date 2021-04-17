@@ -89,7 +89,7 @@ bla bla bla
 
 
 
-## Supported Instructions
+## MAS Design schematics
 - Place Holder
 - Place Holder
 
