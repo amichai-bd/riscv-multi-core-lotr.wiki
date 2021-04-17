@@ -6,7 +6,7 @@ RISC-V is an open-source base-integer instruction set architecture (ISA) based o
 The project began in 2010 at the University of California, Berkeley along with many volunteer contributors not affiliated with the university. It was originally designed to support computer architecture research and education but eventually in nowadays used for industry and many other uses.
 
 
-## Fantastic-4 General Description
+## Fantastic4 General Description
 Our _Fantastic 4_ Project, named after Marvel Comics superhero team, is an implementation of the RISC-V 32I/E  base integer variants of the RV.
 In this design there will be a single core with 4 main threads(Thus the name "Fantastic 4 Threads")
 The goal of this project is to study the RISC-V instruction set and then to design and implement a minimal RV32I/E Core that supports all the instructions.
