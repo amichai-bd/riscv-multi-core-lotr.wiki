@@ -13,16 +13,16 @@ The goal of this project is to study the RISC-V instruction set and then to desi
 Additional features will be added if time permits. The design will be synthesized, and the the design implemented on a FPGA.
 
 ## Supported Instructions
-# R-Type
+### R-Type
 bla bla bla
 
-| Signal Name   | Description |
+| Signal Name | Direction  | Description |
 | :-----: | :-: | :-: |
 | core_to_C2F_valid| Input | new transaction indication |
 | core_to_C2F_cmd  | Input | Command type -  Read=0 , Write=1 |
 | core_to_C2F_addr[ADDR_WIDTH-1:0] | Input | Request address  |
 | core_to_C2F_data[DATA_WIDTH-1:0] | Input | Write request data |
-
+|       |      |       |
 # I-Type
 bla bla bla
 
