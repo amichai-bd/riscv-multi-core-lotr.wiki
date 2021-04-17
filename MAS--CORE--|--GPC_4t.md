@@ -23,56 +23,62 @@ bla bla bla
 | core_to_C2F_addr[ADDR_WIDTH-1:0] | Input | Request address  |
 | core_to_C2F_data[DATA_WIDTH-1:0] | Input | Write request data |
 |       |      |       |
-# I-Type
+
+### I-Type
 bla bla bla
 
-| Signal Name   | Description |
+| Signal Name | Direction  | Description |
 | :-----: | :-: | :-: |
 | core_to_C2F_valid| Input | new transaction indication |
 | core_to_C2F_cmd  | Input | Command type -  Read=0 , Write=1 |
 | core_to_C2F_addr[ADDR_WIDTH-1:0] | Input | Request address  |
 | core_to_C2F_data[DATA_WIDTH-1:0] | Input | Write request data |
+|       |      |       |
 
-# S-Type
+### S-Type
 bla bla bla
 
-| Signal Name   | Description |
+| Signal Name | Direction  | Description |
 | :-----: | :-: | :-: |
 | core_to_C2F_valid| Input | new transaction indication |
 | core_to_C2F_cmd  | Input | Command type -  Read=0 , Write=1 |
 | core_to_C2F_addr[ADDR_WIDTH-1:0] | Input | Request address  |
 | core_to_C2F_data[DATA_WIDTH-1:0] | Input | Write request data |
+|       |      |       |
 
-# B-Type
+### B-Type
 bla bla bla
 
-| Signal Name   | Description |
+| Signal Name | Direction  | Description |
 | :-----: | :-: | :-: |
 | core_to_C2F_valid| Input | new transaction indication |
 | core_to_C2F_cmd  | Input | Command type -  Read=0 , Write=1 |
 | core_to_C2F_addr[ADDR_WIDTH-1:0] | Input | Request address  |
 | core_to_C2F_data[DATA_WIDTH-1:0] | Input | Write request data |
+|       |      |       |
 
-# U-Type
+### U-Type
 bla bla bla
 
-| Signal Name   | Description |
+| Signal Name | Direction  | Description |
 | :-----: | :-: | :-: |
 | core_to_C2F_valid| Input | new transaction indication |
 | core_to_C2F_cmd  | Input | Command type -  Read=0 , Write=1 |
 | core_to_C2F_addr[ADDR_WIDTH-1:0] | Input | Request address  |
 | core_to_C2F_data[DATA_WIDTH-1:0] | Input | Write request data |
+|       |      |       |
 
 
-# J-Type
+### J-Type
 bla bla bla
 
-| Signal Name   | Description |
+| Signal Name | Direction  | Description |
 | :-----: | :-: | :-: |
 | core_to_C2F_valid| Input | new transaction indication |
 | core_to_C2F_cmd  | Input | Command type -  Read=0 , Write=1 |
 | core_to_C2F_addr[ADDR_WIDTH-1:0] | Input | Request address  |
 | core_to_C2F_data[DATA_WIDTH-1:0] | Input | Write request data |
+|       |      |       |
 
 
 
