@@ -12,7 +12,33 @@ In this design there will be a single core with 4 main threads(Thus the name "Fa
 The goal of this project is to study the RISC-V instruction set and then to design and implement a minimal RV32I/E Core that supports all the instructions.
 Additional features will be added if time permits. The design will be synthesized, and the the design implemented on a FPGA.
 
-## Risc-V Backgound
+## Supported Instructions
+| Signal Name | Direction  | Description |
+| :-----: | :-: | :-: |
+| core_to_C2F_valid| Input | new transaction indication |
+| core_to_C2F_cmd  | Input | Command type -  Read=0 , Write=1 |
+| core_to_C2F_addr[ADDR_WIDTH-1:0] | Input | Request address  |
+| core_to_C2F_data[DATA_WIDTH-1:0] | Input | Write request data |
+|       |      |       |
+| C2F_to_ring_valid| Output | new transaction indication |
+| C2F_to_ring_cmd  | Output | Command type -  Read=0 , Write=1 |
+| C2F_to_ring_addr[ADDR_WIDTH-1:0] | Output | Request address  |
+| C2F_to_ring_data[DATA_WIDTH-1:0] | Output | Write request data |
+| C2F_to_ring_stall | Output | Disable the core from sending more commands |
+|   |   |   |
+| core_to_F2C_valid| Input | new transaction indication |
+| core_to_F2C_cmd  | Input | Command type -  Read=0 , Write=1 |
+| core_to_F2C_addr[ADDR_WIDTH-1:0] | Input | Request address  |
+| core_to_F2C_data[DATA_WIDTH-1:0] | Input | Write request data |
+|   |   |   |
+| F2C_to_ring_valid| Output | new transaction indication |
+| F2C_to_ring_cmd  | Output | Command type -  Read=0 , Write=1 |
+| F2C_to_ring_addr[ADDR_WIDTH-1:0] | Output | Request address  |
+| F2C_to_ring_data[DATA_WIDTH-1:0] | Output | Write request data |
+| F2C_to_ring_stall | Output | Disable the core from sending more commands |
+
+
+## Supported Instructions
 - Place Holder
 - Place Holder
 
