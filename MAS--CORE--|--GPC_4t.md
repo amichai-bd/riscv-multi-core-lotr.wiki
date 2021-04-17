@@ -29,7 +29,6 @@ bla bla bla
 | OR | Input |
 | AND | Input |
 
-|       |      |       |
 
 ### I-Type
 bla bla bla
