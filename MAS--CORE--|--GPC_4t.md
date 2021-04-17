@@ -53,7 +53,9 @@ Additional features will be added if time permits. The design will be synthesize
 | LHU | loads a 16-bit value from memory but then zero extends to 32-bits before storing in rd |
 
 ### S-Type
-bla bla bla
+
+| imm[31:25] |   rs2[24:20] | rs1[19:15] |  funct3[14:12] |  imm[11:7] |  opcode [6:0] |
+| :------: | :-: | :-: | :-: | :-: | :-: |
 
 | instruction Name |  Description |
 | :-----: | :-: |
@@ -63,7 +65,9 @@ bla bla bla
 
 
 ### B-Type
-bla bla bla
+
+| imm[31:25] |   rs2[24:20] | rs1[19:15] |  funct3[14:12] |  imm[11:7] |  opcode [6:0] |
+| :------: | :-: | :-: | :-: | :-: | :-: |
 
 | instruction Name |  Description |
 | :-----: | :-: |
@@ -76,7 +80,9 @@ bla bla bla
 
 
 ### U-Type
-bla bla bla
+
+| imm[31:12]             |  rd[11:7] |  opcode [6:0] |
+| :--------------------: | :-: | :-: |
 
 | instruction Name |  Description |
 | :-----: | :-: |
@@ -85,7 +91,9 @@ bla bla bla
 
 
 ### J-Type
-bla bla bla
+
+| imm[31:12]             |  rd[11:7] |  opcode [6:0] |
+| :--------------------: | :-: | :-: |
 
 | instruction Name |  Description |
 | :-----: | :-: |
