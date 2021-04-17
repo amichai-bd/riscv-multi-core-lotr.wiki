@@ -15,6 +15,8 @@ Additional features will be added if time permits. The design will be synthesize
 ## Supported Instructions
 ### R-Type
 bla bla bla
+| instruction Name |  Description |  Description |  Description |  Description |
+| :-----: | :-: |
 
 | instruction Name |  Description |
 | :-----: | :-: |
