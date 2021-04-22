@@ -4,17 +4,22 @@
 # **General Description**
 
 The Ring Controller (RC) processes and schedules read and write requests between its core and its fabric ring interface.  
-The RC has two buffers named F2C and C2F - each of them supports up to four transaction requests.  
-> ABD - the size of **each** buffer should be a Parameter. give each buffer a name and write it Capital Case.  
-> in a subparagraph please explain what is the default size and why.  
-> you may use a ">" like my comments for your own document comments. 
-> See the example in the "riscv-spec-v2.2.pdf" under the doc folder.
+The RC has two buffers named FabricToCore(F2C) and CoreToFabric(C2F) - each of them supports up to BUFFER_SIZE configurable parameter transaction requests.  
 
+> BUFFER_SIZE default value is 4 , due to the default number of threads in each core . 
+ 
 Transactions can be:  
-1. read request from the ring interface, read the response, write request.  
-> ABD - Please elaborate more on the 3 types of transactions 
-> Note: from the Fabric point of view there are 3 types (RD,WR,RD_RSP). 
-> from RC point of view are 6 types. (C2F_RD, C2F_WR, C2F_RD_RSP, F2C_RD, F2C_WR, F2C_RD_RSP)  
+From the fabric : 
+1. read request (F2C_RD).
+2. read response (F2C_RD_RSP).
+3. write request (F2C_WR).
+4. write broadcast request (F2C_WR_BCAST)
+
+From the core : 
+1. read request (C2F_RD).
+2. read response (C2F_RD_RSP).
+3. write request (C2F_WR).
+4. write broadcast request (C2F_WR_BCAST)
 
 F2C stores transactions commands that received from the fabric ring interface to the core.  
 C2F stores core's read commands only, which waits to get responded from the ring.   
