@@ -127,20 +127,19 @@ Then the data & accordance address & threadID send to the core ,in order to get 
 1. Request should be sent on the ring in the order they come in from the core.
 2. Request from the ring should be execute in the core by the order they come in.  
 > ABD - I think there is no "stall" from the core to the RC so each request from RC to CORE will be sent - no need for "ordering"  
-
-3. Requests in the buffer should be commit to the core in the order they were sent.  
-> ABD - please re-phrase - not sure what "be commit to the core" is.  
-
-4. If more than one request can return data to the core they should be returned in the order they were sent.
-5. The core will not send a second read request to the same address, until it get responded to his first read request.  
-> ABD - in our architecture this constraint isn't relevant. - we might have other constraints..  
-
-6. When C2F buffer full, send a stall signal to the core.
-7. When the RC gets a transaction that he cannot handle, whether he is not the addressee or its relevant buffer is full, the incoming transaction will be forwarded immediately. 
+> Tzahi Shimi to ABS - we assume that the core takes time to operate a command, therefore we need a buffer , and if the buffer is full we send the request in another cycle in the ring .
+3. Pending read requests in the C2F buffer , would be commit immediately when a matching read response getting received .
+> No need for re order - because it keeps only read commands  .
+4. Pending request in F2C buffer , should be commit in the order they were sent.  
+5. If more than one request can return data to the core they should be returned in the order they were sent.
+6. The core thread will not send any request , until it get responded to his first read request.  
+7. When C2F buffer full, send a stall signal to the core.
+8. When the RC gets a transaction that it cannot handle, whether it is not the addressee or its relevant buffer is full, the incoming transaction will be forwarded immediately. 
 > ABD - please Re-phrase. "cannot handle" is not the correct term. see check req address offset.  
+> יצאנו כאן מנקודת הנחה שהקונטרולר שלנו מחזיק באפר פאבריק_לקור בשביל להחזיק בבטן בקשות שהקור לא יכול לבצע באותו רגע ., לכן אם הבאפר הזה מתמלא ומגיעה בקשה ששייכת לקור , נעביר אותה עוד סיבוב .  וזה מה שהתכוונו בסעיף 8 כאן . 
 
-8. In order to certify progress , and to avoid deadlocks , it is necessary that at least one of every four cycles , would be invalid . [counting or not counting forwarding transactions - fixme] 
-> ABD - we will talk more about it. whatever we decide we need to write a will defined and explained paragraph about it.
+9. In order to certify progress , and to avoid deadlocks , it is necessary that at least one of every four cycles , would be invalid . [counting or not counting forwarding transactions - TBD] 
+> ABD - we will talk more about it. whatever we decide we need to write a well defined and explained paragraph about it.
 
 
 # **General interface signals**
