@@ -123,8 +123,7 @@ adds line
 
 ## Core Pipe-Stage
 ### Q100H:
-- content
-- more cotent 
+First pipe stage. Represent the RISC-V "FETCH" stage. 
 
 ### Q101H:
 - content
