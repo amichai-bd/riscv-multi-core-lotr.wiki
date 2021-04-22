@@ -21,14 +21,22 @@ From the core :
 3. write request (C2F_WR).
 4. write broadcast request (C2F_WR_BCAST)
 
-F2C stores transactions commands that received from the fabric ring interface to the core.  
-C2F stores core's read commands only, which waits to get responded from the ring.   
-when the core sends a read response, it waits until the read response.  
-> ABD - elaborate on the "struct" of a Req - Data,address,Header,Valid.
+F2C stores transactions commands that received from the fabric ring interface to the core. 
+each transaction can be "pulled" to the F2C buffer if the address offset is in the core range && the opcode is RD/WR only . 
+> Assuming each core has specified range of address. 
 
-> ABD - each transaction can be "pulled" to the F2C buffer if the address offset is in the core range && the opcode is RD/WR (RD Rsp should trigger a ERROR) 
-> ABD - the Rd_RSP can be "pulled" to the C2F buffer if the Opcode is RD_RSP && the req Address Matches a pending buffer entry req address.  
-> write a paragraph explaining this concept.  
+C2F stores core's read commands only, which waits to get responded from the ring.  
+The Rd_RSP can be "pulled" to the C2F buffer if the Opcode is RD_RSP && the req Address matches a pending buffer entry req address
+when a core thread sends a read request, it waits until that read response arrives.  
+
+> transactions struct : 
+> rd transaction struct             : Address,Header,Valid.
+> rd response transaction struct    : Data,Address,Header,Valid.
+> wr transaction struct             : Data,Address,Header,Valid.
+> wr broadcast transaction struct   : Data,Address,Header,Valid.
+
+> Tzahi Shimi -> TBD , consider working with unified command structure , or divide between rd and wr 
+
   
 <img width="1424" alt="gen_disc" src="https://user-images.githubusercontent.com/49812875/114136584-9fd69280-9913-11eb-99e4-028f69734622.png">
 
