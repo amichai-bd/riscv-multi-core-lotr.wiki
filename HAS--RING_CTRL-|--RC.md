@@ -41,10 +41,13 @@ when a core thread sends a read request, it waits until that read response arriv
 <img width="1424" alt="gen_disc" src="https://user-images.githubusercontent.com/49812875/114136584-9fd69280-9913-11eb-99e4-028f69734622.png">
 
 # **Core Interface**
-The interface between the core and the RC is consisted from 4 parts : F2C->core , core->F2C , C2F->core , core->C2F .  
-> ABD - try and add new lines for readability (after ":")
-> and explain the each interface with a sentence - (F2C->core , core->F2C , C2F->core , core->C2F)
-in every cycle, transactions can be sent simultaneously to and from the core. transactions will be sent to the core, if he is available to work . 
+The interface between the core and the RC is consisted from 4 parts : 
+F2C->core : input from the F2C .
+C2F->core : input from the C2F . 
+core->F2C : output to the F2C .
+core->C2F : output to the C2F .
+
+in every cycle, transactions can be sent simultaneously to and from the core.
 Once F2C or C2F are full [fixme] ,they raise a stall signal , which notify the core that they would not be able to receive new transactions from the core. 
 > ABD - Spread in newlines - it will help with it being more readable.
 
