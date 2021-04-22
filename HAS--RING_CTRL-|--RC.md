@@ -49,84 +49,77 @@ core->C2F : output to the C2F .
 
 in every cycle, transactions can be sent simultaneously to and from the core.
 Once F2C or C2F are full [fixme] ,they raise a stall signal , which notify the core that they would not be able to receive new transactions from the core. 
-> ABD - Spread in newlines - it will help with it being more readable.
+> F2C raise a stall signal when it is full && the core send a new read response request && there is a transaction that the RC must forward from his input to his output.
+> C2F raise a stall signal when it is full && the core send a new request. 
 
-The core interface supports transaction that are consisted from valid bit indicator , cmd type bit indicator , bits for address - relevant for both read and write requests , and from data bits for write requests .  
-> ABD - Spread in newlines - it will help with it being more readable.
-  
-  
-> ABD - Your table is missing the Opcode of RD_RSP.
-> Try to remember what we spoke about the difference from the reference I sent you to the Architecture we want. 
-> due to each core can get a rd_req from other cores (which is not supported in the reference I sent you) we need to add the RD_RSP opcode.
-> the RD_RSP opcode will compare and look for address match in the C2F buffer.  
+The core interface supports transaction that are consisted from valid ,opcode, address and data bits.
+  > Tzahi Shimi TBD - decide X 
 
 | Signal Name | Direction  | Description |
 | :-----: | :-: | :-: |
-| core_to_C2F_valid| Input | new transaction indication |
-| core_to_C2F_cmd  | Input | Command type -  Read=0 , Write=1 |
+| core_to_C2F_valid| Input | valid transaction indication |
+| core_to_C2F_opcode[1:0]  | Input | Command type -  RD=00 , RD_RSP=01 ,WR=10 , WR_BCAST=11 |
+| core_to_C2F_threadID[X:0]  | Input | threadID |
 | core_to_C2F_addr[ADDR_WIDTH-1:0] | Input | Request address  |
 | core_to_C2F_data[DATA_WIDTH-1:0] | Input | Write request data |
 |       |      |       |
-| C2F_to_ring_valid| Output | new transaction indication |
-| C2F_to_ring_cmd  | Output | Command type -  Read=0 , Write=1 |
-| C2F_to_ring_addr[ADDR_WIDTH-1:0] | Output | Request address  |
-| C2F_to_ring_data[DATA_WIDTH-1:0] | Output | Write request data |
-| C2F_to_ring_stall | Output | Disable the core from sending more commands |
+| C2F_to_core_valid| Output | valid transaction indication |
+| C2F_to_core_opcode[1:0]  | Output | Command type -  RD=00 , RD_RSP=01 ,WR=10 , WR_BCAST=11 |
+| C2F_to_core_threadID[X:0]  | Output | threadID |
+| C2F_to_core_addr[ADDR_WIDTH-1:0] | Output | Request address  |
+| C2F_to_core_data[DATA_WIDTH-1:0] | Output | Write request data |
+| C2F_to_core_stall | Output | Disable the core from sending more commands |
 |   |   |   |
-| core_to_F2C_valid| Input | new transaction indication |
-| core_to_F2C_cmd  | Input | Command type -  Read=0 , Write=1 |
+| core_to_F2C_valid| Input | valid transaction indication |
+| core_to_F2C_opcode[1:0] | Input | Command type -  CRD=00 , RD_RSP=01 ,WR=10 , WR_BCAST=11  |
 | core_to_F2C_addr[ADDR_WIDTH-1:0] | Input | Request address  |
 | core_to_F2C_data[DATA_WIDTH-1:0] | Input | Write request data |
 |   |   |   |
-| F2C_to_ring_valid| Output | new transaction indication |
-| F2C_to_ring_cmd  | Output | Command type -  Read=0 , Write=1 |
-| F2C_to_ring_addr[ADDR_WIDTH-1:0] | Output | Request address  |
-| F2C_to_ring_data[DATA_WIDTH-1:0] | Output | Write request data |
-| F2C_to_ring_stall | Output | Disable the core from sending more commands |
+| F2C_to_core_valid| Output | valid transaction indication |
+| F2C_to_core_opcode[1:0]  | Output | Command type -  RD=00 , RD_RSP=01 ,WR=10 , WR_BCAST=11 |
+| F2C_to_core_addr[ADDR_WIDTH-1:0] | Output | Request address  |
+| F2C_to_core_data[DATA_WIDTH-1:0] | Output | Write request data |
+| F2C_to_core_stall | Output | Disable the core from sending more commands |
 
 # **Command Execution**
 
-The request will be stored in one from the four entries of the relevant buffer inside the controller pending execution on the ring. 
-> ABD - change number of entires to a parameter.  
-
-Requests comes from the core in C2F buffer and requests relevant to the core comes from the ring in F2C buffer.  
-> ABD - please re-phrase - not clear what you meant here.  
-
+The request will be stored in one from the BUFFER_SIZE entries of the relevant buffer inside the controller pending execution on the ring. 
+Core requests stored in C2F buffer .
+Requests from the ring , that are relevant for the core, stored in F2C .
 For write request from core to ring : send request on the ring.  
 For write request from ring to core : send request to the core.  
-For read request from core to ring : send request on the ring, wait for read response from the ring and send the relevant data to the core.  
-For read requests from ring to core : send request to the core wait for read response from the core and send the data on the ring.  
-> ABD - please mention how you know a read response belongs to the read request waiting in the buffer.  
+For read request from core to ring  : send request on the ring, wait for read response from the ring and send the relevant data to the core.  
+For read request from ring to core  : send request to the core wait for read response from the core and send the data on the ring.
+Once the RC gets a read response - it check first if the address matches his address range .if so , it go over the C2F buffer entries , and check for the entry that has the same address . 
+
 > I think we should add s paragraph explaining the buffer and that each buffer can have a "State". (IDLE, WR, RD, RD_SENT, RD_RSP)
+> Tzahi Shimi -TBD - we think that paragrahp should be in the MAS . 
 
 
 # **Ring Interface**
 The RC communicates with other RC with the Ring Interface.  
 The interface has two parts - The input bus and the output bus.  
-the role of the RC is to manage all the transactions that crossing him, according to the command execution rules we mentioned.  
+
+| core_to_C2F_opcode[1:0]  | Input | Command type -  RD=00 , RD_RSP=01 ,WR=10 , WR_BCAST=11 |
 
 | Signal Name | Direction  | Description |
 | :-----: | :-: | :-: |
-| ring_input_valid | Input | new transaction indication |
-| ring_input_cmd  | Input | Command type -  Read=0 , Write=1 |
+| ring_input_valid | Input | valid transaction indication |
+| ring_input_opcode[1:0]  | Input | Command type - RD=00 , RD_RSP=01 ,WR=10 , WR_BCAST=11|
 | ring_input_addr[ADDR_WIDTH-1:0] | Input | Request address  |
 | ring_input_data[DATA_WIDTH-1:0] | Input | Write request data |
 |       |      |       |
-| ring_output_valid | Output | new transaction indication |
-| ring_output_cmd  | Output | Command type -  Read=0 , Write=1 |
+| ring_output_valid | Output | valid transaction indication |
+| ring_output_opcode[1:0] | Output | Command type -  RD=00 , RD_RSP=01 ,WR=10 , WR_BCAST=11|
 | ring_output_addr[ADDR_WIDTH-1:0] | Output | Request address  |
 | ring_output_data[DATA_WIDTH-1:0] | Output | Write request data |
 
-> ABD - add the RD_RSP Opcode
-
 # **Command Completion**  
 Write requests are completed as soon as they are sent on the ring.
-Read requests that waits for data are held in the relevant buffer slot, until appropriate data respond with the wanted data from the ring.  
-Then the data & accordance address send to the core.
-> ABD - Explain how the RD_RSP can match a Pending request in the C2F buffer. using the RD_RSP Opcode && the Address Match.
-> I think the buffer should hold another field called "thread_number"  
-> - and when the rd_rsp arrives it will send the core: Data[31:0] + Valid Indication + thread_number[1:0] . 
-> No need to rsp with the full 32 bit Address.
+Read requests that waits for data are held in the relevant buffer slot, until appropriate data response arrived with the wanted data .  
+Then the data & accordance address & threadID send to the core ,in order to get the new data and to wake up the waiting thread.
+
+> No need to rsp with the full 32 bit Address. Tzahi Shimi - we didnt understand the intention of that 
 
 
 # **Additional ordering and starvation issues**
