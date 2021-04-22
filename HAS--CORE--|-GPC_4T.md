@@ -16,7 +16,7 @@ Try this ***
 adds line
 *** 
 
-![has](https://user-images.githubusercontent.com/81635109/115563388-28fcaa80-a2c0-11eb-8c5f-01a04563a5e4.png)===  
+![HAS](https://user-images.githubusercontent.com/81635109/115765612-aa7f3600-a3af-11eb-846c-f4e68b18ebc1.jpg)
 ---  
 
 ## Core Pipe-Stage
