@@ -1,16 +1,17 @@
-# Core Design - RV32I/E  
-GPC_4t - General Purpose Compute Unit with 4 physical Threads
-
-## RISC-V Backgound
-RISC-V is an open-source base-integer instruction set architecture (ISA) based on established reduced instruction set computer (RISC) principles. It is a classic RISC architecture rebuilt for modern times. At its heart is an array of 32 registers containing the processor's running state, the data being immediately operated on, and housekeeping information.  RISC-V comes in 32-bit and 64-bit variants, with register size changing to match.
-The project began in 2010 at the University of California, Berkeley along with many volunteer contributors not affiliated with the university. It was originally designed to support computer architecture research and education but eventually in nowadays used for industry and many other uses.
-
+# Fantastic4 Core Design - RV32I/E  
+Fantastic4 is a RISC-V based GPC_4t - General Purpose Compute Unit with 4 physical Threads
 
 ## Fantastic4 General Description
-Our _Fantastic 4_ Project, named after Marvel Comics superhero team, is an implementation of the RISC-V 32I/E  base integer variants of the RV.
+Our _Fantastic 4_ Project, named after Marvel Comics superhero team, is an implementation of a RISC-V 32I/E  base integer **Core** .
 In this design, there will be a single core with 4 main threads(Thus the name "Fantastic 4 Threads")
 The goal of this project is to study the RISC-V instruction set and then to design and implement a minimal RV32I/E Core that supports all the instructions.
 Additional features will be added if time permits. The design will be synthesized, and the design implemented on an FPGA.
+
+
+## RISC-V Background
+RISC-V is an open-source base-integer instruction set architecture (ISA) based on established reduced instruction set computer (RISC) principles. It is a classic RISC architecture rebuilt for modern times. At its heart is an array of 32 registers containing the processor's running state, the data being immediately operated on, and housekeeping information.  RISC-V comes in 32-bit and 64-bit variants, with register size changing to match.
+The project began in 2010 at the University of California, Berkeley along with many volunteer contributors not affiliated with the university. It was originally designed to support computer architecture research and education but eventually in nowadays used for industry and many other uses.
+
 
 ## Supported Instructions
 > ABD - add a short explanation on the different RISCV variation (m/a/d)
@@ -61,9 +62,9 @@ Additional features will be added if time permits. The design will be synthesize
 
 | instruction Name |  Description |
 | :-----: | :-: |
-| SB | Input |
-| SH | Input |
-| SW | Input |
+| SB | store 32-bit values from the low bits of register rs2 to memory |
+| SH | store 16-bit values from the low bits of register rs2 to memory |
+| SW | store 32-bit values from the low bits of register rs2 to memory |
 
 
 ### B-Type
@@ -73,12 +74,12 @@ Additional features will be added if time permits. The design will be synthesize
 
 | instruction Name |  Description |
 | :-----: | :-: |
-| BEQ | Input |
-| BNE | Input |
-| BLT | Input |
-| BGE | Input |
-| BLTU | Input |
-| BGEU | Input |
+| BEQ | compare two registers. take the branch if registers rs1 and rs2are equal |
+| BNE | compare two registers. take the branch if registers rs1 and rs2are unequal |
+| BLT | compare two registers. take the branch  if rs1 is less than rs2 (signed comparison) |
+| BGE | compare two registers. take the branch  if rs1 is greater than or equal to rs2 (signed comparison) |
+| BLTU | compare two registers. take the branch  if rs1 is less than rs2 (unsigned comparison) |
+| BGEU | compare two registers. take the branch  if rs1 is greater than or equal to rs2 (unsigned comparison) |
 
 
 ### U-Type
@@ -88,8 +89,8 @@ Additional features will be added if time permits. The design will be synthesize
 
 | instruction Name |  Description |
 | :-----: | :-: |
-| LUI | Input |
-| AUIPC | Input |
+| LUI | places the U-immediate value in the top 20 bits of the destination register rd, filling in the lowest 12 bits with zeros|
+| AUIPC | is used to build pc-relative addresses. forms a 32-bit offset from the 20-bit U-immediate, filling in the lowest 12 bits with zeros, adds this offset to the address of the AUIPC instruction, then places the result in register rd|
 
 
 ### J-Type
@@ -99,7 +100,7 @@ Additional features will be added if time permits. The design will be synthesize
 
 | instruction Name |  Description |
 | :-----: | :-: |
-| JAL | Input |
+| JAL | jumps to the immediate address and stores the address of the instruction following the jump (pc+4) into register rd |
 
 
 
@@ -123,7 +124,7 @@ adds line
 
 ## Core Pipe-Stage
 ### Q100H:
-First pipe stage. Represent the RISC-V "FETCH" stage. 
+First pipe stage. Represent the RISC-V "FETCH" stage. In this stage , 4 D-ff based counters , also known as Program Counters, are
 
 ### Q101H:
 - content
