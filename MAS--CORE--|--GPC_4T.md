@@ -106,8 +106,10 @@ The project began in 2010 at the University of California, Berkeley along with m
 
 ## MAS Design schematics
 ### General:
+
 This schematics (not final) are the MAS CORE design of the **_Fantastic4_** pipeline Core. More information plus zoom-in on each stage in the next section.
-![](https://user-images.githubusercontent.com/81635109/115972099-21096880-a555-11eb-9bff-8ff7f432a121.jpg).
+
+<img src="https://user-images.githubusercontent.com/81635109/115972099-21096880-a555-11eb-9bff-8ff7f432a121.jpg" width="2000" height="400">
 ---  
 
 ## Core Pipe-Stage
