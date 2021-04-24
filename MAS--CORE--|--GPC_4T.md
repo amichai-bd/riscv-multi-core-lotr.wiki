@@ -18,8 +18,8 @@ The project began in 2010 at the University of California, Berkeley along with m
 
 ### R-Type
 
-| funct7 [31:25] |  rs2 [24:20] |  rs1[19:15] |  funct3[14:12] |  opcode [6:0] |
-| :-----: | :-: | :-: | :-: | :-: |
+| funct7 [31:25] |  rs2 [24:20] |  rs1[19:15] |  funct3[14:12] |  rd[11:7] |  opcode [6:0] |
+| :-----: | :-: | :-: | :-: | :-: | :-: |
 
 | instruction Name |  Description |
 | :-----: | :-: |
@@ -37,8 +37,8 @@ The project began in 2010 at the University of California, Berkeley along with m
 
 ### I-Type
 
-| imm[31:20] |  rs1[19:15] |  funct3[14:12] |  opcode [6:0] |
-| :----------------: | :-: | :-: | :-: |
+| imm[31:20] |  rs1[19:15] |  funct3[14:12] |  rd[11:7] |  opcode [6:0] |
+| :----------------: | :-: | :-: | :-: | :-: |
 
 | instruction Name |  Description |
 | :-----: | :-: |
@@ -105,22 +105,12 @@ The project began in 2010 at the University of California, Berkeley along with m
 
 
 ## MAS Design schematics
-- Place Holder
-- Place Holder
-
-Example:
-> Content  
-> More content  
-> A little More
 
 
-***
-Try this ***
-adds line
-*** 
-<img src="https://user-images.githubusercontent.com/81635109/115972099-21096880-a555-11eb-9bff-8ff7f432a121.jpg" width="1500" height="500">
 
-![](https://user-images.githubusercontent.com/81635109/115972099-21096880-a555-11eb-9bff-8ff7f432a121.jpg){:height="36px" width="36px"}.
+<img src="https://user-images.githubusercontent.com/81635109/115972099-21096880-a555-11eb-9bff-8ff7f432a121.jpg" width="1500" height="400">
+
+![](https://user-images.githubusercontent.com/81635109/115972099-21096880-a555-11eb-9bff-8ff7f432a121.jpg).
 ---  
 
 ## Core Pipe-Stage
