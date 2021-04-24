@@ -119,7 +119,7 @@ Try this ***
 adds line
 *** 
 
-![example_pic](https://user-images.githubusercontent.com/81047407/113587502-8a254c80-9637-11eb-9976-b83bd1072347.png)===  
+![example_pic](https://github.com/amichai-bd/riscv-multi-core/blob/master/doc/RISC_Diagram_pic.jpg?raw=true)===  
 ---  
 
 ## Core Pipe-Stage
