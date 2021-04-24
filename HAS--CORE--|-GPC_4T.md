@@ -10,13 +10,13 @@ The Main units in the project - the _fantastic4 _Core and the memory that splits
 
 ## The units
 ### Core:
-
+Four threaded RISC-V32I based pipeline core.
 
 ### Instruction Memory:
-
+instructions of the program in shape of 32 bit vector is passed to the core according to the address the core supplies.
 
 ### Data Memory:
-
+Data to be read is passed from this module to the core and data to be written is passed from the core to this module.
 
 
 
