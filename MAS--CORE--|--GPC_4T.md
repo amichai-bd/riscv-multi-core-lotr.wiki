@@ -46,6 +46,8 @@ Fourth pipe stage . Represent the RISC-V "_**Memory R/W**_" stage. In this stage
 
 ### Q104H:
 The last and some say "smallest" stage. Represent the RISC-V "_**WRITE BACK**_" stage.  In this stage , data , that can be Alu result, data from memory or the next program line number, is written directly to the register at a designated address/register number that decoded from instruction on stage Q101 and "piped" all the way to this stage .
+
+
 ![q014](https://user-images.githubusercontent.com/81635109/115973403-57e37c80-a55d-11eb-9288-4893f9c3dde2.jpg)
 
 
