@@ -54,10 +54,11 @@ core->F2C : output to the F2C .
 core->C2F : output to the C2F .  
 
 in every cycle, transactions can be sent simultaneously to and from the core.
-Once F2C or C2F are full [fixme] ,they raise a stall signal , which notify the core that they would not be able to receive new transactions from the core. 
-> F2C raises a stall signal when it is full && the core send a new read response request && there is a transaction that the RC must forward from his input to his output.
-> C2F raise a stall signal when it is full && the core send a new request. 
+Once C2F is full ,it raise a stall signal , which notify the core that it would not be able to receive new transactions from the core. 
 
+> C2F raise a stall signal when it is full && the core send a new request. 
+> if F2C buffer is full & the core sends to F2C read response , the relevant slot would change its state ,rather than occupied a new slot in the buffer .
+ 
 The core interface supports transaction that are consisted from valid ,opcode, address and data bits.
   > Tzahi Shimi TBD - decide X 
 
@@ -91,6 +92,13 @@ The core interface supports transaction that are consisted from valid ,opcode, a
 The request will be stored in one from the BUFFER_SIZE entries of the relevant buffer inside the controller pending execution on the ring. 
 Core requests stored in C2F buffer .
 Requests from the ring , that are relevant for the core, stored in F2C .
+each slot in the buffer , hold one state from the following : FREE, WRITE, READ, READ_PRGRS ,READ_RDY
+> FREE indicates the slot is empty
+> WRITE indicates the request type is write
+> READ indicates the request type is read & still didn't sent to the core .
+> READ_PRGRS indicates the request type is read & sent to the core & still not responsed.
+> READ_RDY indicates the request type is read & the core supplied the data - ready to be sent to the ring .
+
 For write request from core to ring : send request on the ring.  
 For write request from ring to core : send request to the core.  
 For read request from core to ring  : send request on the ring, wait for read response from the ring and send the relevant data to the core.  
@@ -122,7 +130,7 @@ The interface has two parts - The input bus and the output bus.
 # **Command Completion**  
 Write requests are completed as soon as they are sent on the ring.
 Read requests that waits for data are held in the relevant buffer slot, until appropriate data response arrived with the wanted data .  
-Then the data & accordance address & threadID send to the core ,in order to get the new data and to wake up the waiting thread.
+Then the data & accordance address & threadID sends to the core ,in order to get/send the new data and to wake up the waiting thread.
 
 > No need to rsp with the full 32 bit Address. Tzahi Shimi - we didnt understand the intention of that 
 
@@ -130,20 +138,18 @@ Then the data & accordance address & threadID send to the core ,in order to get 
 # **Additional ordering and starvation issues**
 
 1. Request should be sent on the ring in the order they come in from the core.
-2. Request from the ring should be execute in the core by the order they come in.  
-> ABD - I think there is no "stall" from the core to the RC so each request from RC to CORE will be sent - no need for "ordering"  
-> Tzahi Shimi to ABS - we assume that the core takes time to operate a command, therefore we need a buffer , and if the buffer is full we send the request in another cycle in the ring .
-3. Pending read requests in the C2F buffer , would be commit immediately when a matching read response getting received .
+2. Request from the ring should be execute in the moment they arrived to the core simultaneously with recording in F2C buffer (the core is always free to receive requests from the ring) .  
+> Tzahi Shimi to ABS - if the buffer is full we send the request in another cycle in the ring , although the core is available to recieve the request.  
+3. Pending read requests in the C2F buffer , would be commit immediately when a matching read response received .
 > No need for re order - because it keeps only read commands  .
 4. Pending request in F2C buffer , should be commit in the order they were sent.  
-5. If more than one request can return data to the core they should be returned in the order they were sent.
-6. The core thread will not send any request , until it get responded to his first read request.  
-7. When C2F buffer full, send a stall signal to the core.
-8. When the RC gets a transaction that it cannot handle, whether it is not the addressee or its relevant buffer is full, the incoming transaction will be forwarded immediately. 
+5. The core thread will not send any request , until it get responded to his first read request.  
+6. When C2F buffer is full, send a stall signal to the core.
+7. When the RC gets a transaction that it cannot handle, whether it is not the addressee or its relevant buffer is full, the incoming transaction will be forwarded immediately. 
 > ABD - please Re-phrase. "cannot handle" is not the correct term. see check req address offset.  
-> יצאנו כאן מנקודת הנחה שהקונטרולר שלנו מחזיק באפר פאבריק_לקור בשביל להחזיק בבטן בקשות שהקור לא יכול לבצע באותו רגע ., לכן אם הבאפר הזה מתמלא ומגיעה בקשה ששייכת לקור , נעביר אותה עוד סיבוב .  וזה מה שהתכוונו בסעיף 8 כאן . 
+> יצאנו כאן מנקודת הנחה שהקונטרולר שלנו מחזיק באפר פאבריק_לקור בשביל להחזיק בבטן בקשות שהקור לא יכול לבצע באותו רגע ., לכן אם הבאפר הזה מתמלא ומגיעה בקשה ששייכת לקור , נעביר אותה עוד סיבוב .  וזה מה שהתכוונו בסעיף 7 כאן . 
 
-9. In order to certify progress , and to avoid deadlocks , it is necessary that at least one of every four cycles , would be invalid . [counting or not counting forwarding transactions - TBD] 
+8. In order to certify progress , and to avoid deadlocks , it is necessary that at least one of every four cycles , would be invalid . [counting or not counting forwarding transactions - TBD] 
 > ABD - we will talk more about it. whatever we decide we need to write a well defined and explained paragraph about it.
 
 
