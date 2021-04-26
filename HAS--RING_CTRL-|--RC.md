@@ -32,9 +32,13 @@ The Rd_RSP can be "pulled" to the C2F buffer if the Opcode is RD_RSP && the req 
 when a core thread sends a read request, it waits until that read response arrives.  
 
 > transactions struct : 
+
 > rd transaction struct             : Address,Header,Valid.
+
 > rd response transaction struct    : Data,Address,Header,Valid.
+
 > wr transaction struct             : Data,Address,Header,Valid.
+
 > wr broadcast transaction struct   : Data,Address,Header,Valid.
 
 > Tzahi Shimi -> TBD , consider working with unified command structure , or divide between rd and wr 
