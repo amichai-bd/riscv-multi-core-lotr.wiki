@@ -25,7 +25,8 @@ F2C stores transactions commands that received from the fabric ring interface to
 each transaction can be "pulled" to the F2C buffer if the address offset is in the core range && the opcode is RD/WR only . 
 > Assuming each core has specified range of address. 
 
-C2F stores core's read commands only, which waits to get responded from the ring.  
+C2F **stores** core's read commands, which waits to get responded from the ring.
+> C2F can **contain** also read  and write request , that will be in the buffer in case the ring interface output is busy .
 The Rd_RSP can be "pulled" to the C2F buffer if the Opcode is RD_RSP && the req Address matches a pending buffer entry req address
 when a core thread sends a read request, it waits until that read response arrives.  
 
