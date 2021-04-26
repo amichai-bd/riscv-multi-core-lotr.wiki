@@ -79,7 +79,6 @@ The core interface supports transaction that are consisted from valid ,opcode, a
 | F2C_to_core_opcode[1:0]  | Output | Command type -  RD=00 , RD_RSP=01 ,WR=10 , WR_BCAST=11 |
 | F2C_to_core_addr[ADDR_WIDTH-1:0] | Output | Request address  |
 | F2C_to_core_data[DATA_WIDTH-1:0] | Output | Write request data |
-| F2C_to_core_stall | Output | Disable the core from sending more commands |
 
 # **Command Execution**
 
