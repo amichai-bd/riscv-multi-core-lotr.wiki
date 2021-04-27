@@ -62,9 +62,9 @@ NOTE - We may add in the future the option to access memory outside the fabric -
 *** 
 ## _**Address Aliasing**_  
 Using the reserved CORE_ID we can access the cores local memory with LOAD/STORE with 3 different addresses: 
-1. 10'b??_????_???? - LOAD/STORE Using the correct local core ID. (which is stored in of of the CR(Control register)  
-2. 10'b00_0000_0000 - LOAD/STORE request with a '0 in the "core ID" - the request will always "match" and access the local memory - D_MEM or CR.  
-3. 10'b11_1111_1111 - STORE (not LOAD) request has a '1 "core ID" - the request will "match" and access the local memory +   
+1. 8'b????_???? - LOAD/STORE Using the correct local core ID. (which is stored in of of the CR(Control register)  
+2. 8'b0000_0000 - LOAD/STORE request with a '0 in the "core ID" - the request will always "match" and access the local memory - D_MEM or CR.  
+3. 8'b1111_1111 - STORE (not LOAD) request has a '1 "core ID" - the request will "match" and access the local memory +   
 the request will be sent to the fabric and will match **all** the other cores on the Fabric.   
 when the request returns back to the ring it originated from the request will be "killed".  
 this allows to "broadcast" a write data to all the cores in the fabric that originated from a single request.  
