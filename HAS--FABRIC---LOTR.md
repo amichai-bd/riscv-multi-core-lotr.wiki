@@ -33,7 +33,7 @@ The RC will arbitrate the requests to the FABRIC.
 3. F2C RD_RSP that wants to return to the origin core RD request.
 
 ***  
-### The Address Space
+## The Address Space
 Each LOAD/STORE request has a 32-bit address.  
 The address may be a "Local" address or a "Pear" address.  
 
@@ -60,7 +60,7 @@ The MSB Address[31:23] bits must be '0 to access the LOTR local SRAM memories.
 NOTE - We may add in the future the option to access memory outside the fabric - using MMIO on the MSB[31:23] address space.  
 
 *** 
-### _**Address Aliasing**_  
+## _**Address Aliasing**_  
 Using the reserved CORE_ID we can access the cores local memory with LOAD/STORE with 3 different addresses: 
 1. 10'b??_????_???? - LOAD/STORE Using the correct local core ID. (which is stored in of of the CR(Control register)  
 2. 10'b00_0000_0000 - LOAD/STORE request with a '0 in the "core ID" - the request will always "match" and access the local memory - D_MEM or CR.  
