@@ -52,7 +52,8 @@ Address[15:14] - 2 bit to determine the request destination.
 2'b11 - CR    (Control Register)  - Flip-Flop.  
 
 * CORE_ID:  
-Address[22:16] - 8 bit unique ID - Each core in the LOTR fabric has a unique ID. We reserve the 10'b00_0000_0000 &  10'b11_1111_1111 ID's for special use.
+Address[22:16] - 8 bit unique ID - Each core in the LOTR fabric has a unique ID.  
+We reserve the 8'b0000_0000 &  8'b1111_1111 ID's for special use.
 
 * Reserved:
 In our current design, we limit our memory and we won't use the MSB bits to map memory within the LOTR Fabric.  
