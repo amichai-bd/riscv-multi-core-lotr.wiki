@@ -23,7 +23,8 @@ From the core :
 
 F2C stores transactions commands that received from the fabric ring interface to the core.  
 each transaction can be "pulled" to the F2C buffer if the address offset is in the core range && the opcode is RD/WR only . 
-> Assuming each core has specified range of address. 
+> Assuming each core has specified range of address.  
+> todo - add explaination about broadcast  
 
 C2F **stores** core's read commands, which waits to get responded from the ring.
 > C2F can **contain** also read  and write request , that will be in the buffer in case the ring interface output is busy .
