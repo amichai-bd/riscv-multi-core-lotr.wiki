@@ -136,8 +136,6 @@ Then the data & accordance address & threadID sends to the core ,in order to get
 # **Additional ordering and starvation issues**
 
 1. Request should be sent on the ring in the order they come in from the core.
-2. Request from the ring should be execute in the moment they arrived to the core simultaneously with recording in F2C buffer (the core is always free to receive requests from the ring) .  
-> Tzahi Shimi to ABS - if the buffer is full we send the request in another cycle in the ring , although the core is available to recieve the request.  
 3. Pending read requests in the C2F buffer , would be commit immediately when a matching read response received .
 > No need for re order - because it keeps only read commands  .
 4. Pending request in F2C buffer , should be commit in the order they were sent.  
