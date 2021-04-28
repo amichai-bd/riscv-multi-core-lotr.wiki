@@ -21,7 +21,7 @@ From the core :
 3. write request (C2F_WR).
 4. write broadcast request (C2F_WR_BCAST)
 
-F2C stores transactions commands that received from the fabric ring interface to the core. 
+F2C stores transactions commands that received from the fabric ring interface to the core.  
 each transaction can be "pulled" to the F2C buffer if the address offset is in the core range && the opcode is RD/WR only . 
 > Assuming each core has specified range of address. 
 
