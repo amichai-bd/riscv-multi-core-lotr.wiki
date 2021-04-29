@@ -40,7 +40,7 @@ The address may be a "Local" address or a "Pear" address.
 The 32-bit address will be designed   
 | Reserved         | CORE_ID          | Region           | Memory Offset   |
 | :-----:          | :-----:          | :-----:          | :-----:         |
-| Address[31:23]   | Address[22:16]   | Address[15:14]   | Address[13:0]   |
+| Address[31:24]   | Address[23:16]   | Address[15:14]   | Address[13:0]   |
 
 * Memory Offset:  
 Address[13:0] - 14 bit offset to access up to 16KB of D_MEM/I_MEM of each core. (32 KB = 16KB D_MEM + 16KB I_MEM)
@@ -81,8 +81,8 @@ this allows to "broadcast" a write data to all the cores in the fabric that orig
 > NOTE:  
 > The region of the request can be detected using bits address[15:14].  
 > address[15:14] == 2'b00 - I_MEM  
-> address[15:14] == 2'b01 - D_MEM 
-> address[15:14] == 2'b11 - MMIO_CR 
+> address[15:14] == 2'b01 - D_MEM  
+> address[15:14] == 2'b11 - MMIO_CR  
   
 > A requests with core ID = 0 (address[22:16] == 8'b0) will allows the core to access the D_MEM & CR.
 > If the CORE LOAD/STORE request comes with the *correct* CORE_ID (address[22:16] == 8'b<core_id>),
@@ -95,12 +95,12 @@ this allows to "broadcast" a write data to all the cores in the fabric that orig
 When a Core sends a LOAD/STORE request that the ID does not match the local core ID (and the ID is not '0) the request will be sent to the Fabric.  
 In case of a LOAD - the thread will stall until we get the data response.
 incase of write - the thread will continue regularly.
-> due to the "forward progress" of the "STORE" (writes) in the fabric, different requests LOAD/STORE (Read/writes) will never "pass" the "STORE" and Execution order will be maintainedץ
+> due to the "forward progress" of the "STORE" (writes) in the fabric, different requests LOAD/STORE (Read/writes) will never "pass" the "STORE" and Execution order will be maintained  
 > due to stalling a thread that sent a LOAD (Read), no other LOAD/STORE (reads/write) will be sent from the thread -> Execution order will be maintained
 
-A request will access a core on the fabric when the core ID matches (address[22:16] == 8'b<core_id>).
-> In case of a write matches '1 (address[22:13] == 8'b1111_1111), the write will match and access the Cores local memory and continue to the next core.
-> Once the request will find its originator the WR request will be terminated.
+A request will access a core on the fabric when the core ID matches (address[22:16] == 8'b<core_id>).  
+> In case of a write matches '1 (address[22:13] == 8'b1111_1111), the write will match and access the Cores local memory and continue to the next core.  
+> Once the request will find its originator the WR request will be terminated.  
 
 
 ***
