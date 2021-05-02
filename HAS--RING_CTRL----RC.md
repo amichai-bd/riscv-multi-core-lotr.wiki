@@ -61,7 +61,8 @@ Once C2F is full ,it raise a stall signal , which notify the core that it would 
 > if the core sends to F2C read response , the relevant slot would change its state .
  
 The core interface supports transaction that are consisted from valid ,opcode, address and data bits.
-> Assume thread number is 4 - in encoded form 
+> Assume thread number is 4 - in encoded form   
+  
 | Signal Name | Direction  | Description |
 | :-----: | :-: | :-: |
 | core_to_C2F_valid| Input | valid transaction indication |
@@ -74,8 +75,10 @@ The core interface supports transaction that are consisted from valid ,opcode, a
 | C2F_to_core_opcode[1:0]  | Output | Command type -  RD=00 , RD_RSP=01 ,WR=10 , WR_BCAST=11 |
 | C2F_to_core_threadID[1:0]  | Output | threadID |
 
-> todo - explain why we ommited the address bits 
+> todo - explain why we ommited the address bits   
 
+| Signal Name | Direction  | Description |
+| :-----: | :-: | :-: |
 | C2F_to_core_data[DATA_WIDTH-1:0] | Output | Write request data |
 | C2F_to_core_stall | Output | Disable the core from sending more commands |
 |   |   |   |
