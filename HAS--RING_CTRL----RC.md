@@ -5,7 +5,8 @@
 
 The Ring Controller (RC) processes and schedules read and write requests between its core and its fabric ring interface.  
 The RC has two buffers named FabricToCore(F2C) with round trip number of entries
-> round trip = number of cycles that takes to a request to return from the core.  
+> round trip = number of cycles that takes to a request to return from the core.   
+
 and CoreToFabric(C2F) with number of entries that equal to the maximum threads number in each core. 
  
 Transactions can be:  
