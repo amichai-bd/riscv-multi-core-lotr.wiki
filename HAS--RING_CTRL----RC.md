@@ -142,7 +142,7 @@ Then the data & accordance address & threadID sends to the core ,in order to get
 8. In order to certify progress , and to avoid deadlocks , it is necessary that at least one of every four cycles , would be invalid . 
 > would be certified by that each RC would count the cases when it receives invalid request from the ring input , and it send a valid request to the ring output . 
 > when this counter reach 4 , the RC must send a nop .( in that case ,also reset the counter)
-> this counter would be reset in case the RC send to the ring input invalid request. 
+> this counter would be reset in case the RC send to the ring output invalid request. 
 
 > ABD - we will talk more about it. whatever we decide we need to write a well defined and explained paragraph about it.
 
