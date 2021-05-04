@@ -4,9 +4,9 @@
 # **General Description**
 
 The Ring Controller (RC) processes and schedules read and write requests between its core and its fabric ring interface.  
-The RC has two buffers named FabricToCore(F2C) and CoreToFabric(C2F) - each of them supports up to BUFFER_SIZE configurable parameter transaction requests.  
-
-> BUFFER_SIZE default value is 4 , due to the default number of threads in each core . 
+The RC has two buffers named FabricToCore(F2C) with round trip number of entries
+> round trip = number of cycles that takes to a request to return from the core.  
+and CoreToFabric(C2F) with number of entries that equal to the maximum threads number in each core. 
  
 Transactions can be:  
 From the fabric : 
@@ -32,15 +32,7 @@ C2F **stores** core's read commands, which waits to get responded from the ring.
 The Rd_RSP can be "pulled" to the C2F buffer if the Opcode is RD_RSP && the req Address matches a pending buffer entry req address
 when a core thread sends a read request, it waits until that read response arrives.  
 
-> transactions struct : 
-
-> rd transaction struct             : Address,Header,Valid.
-
-> rd response transaction struct    : Data,Address,Header,Valid.
-
-> wr transaction struct             : Data,Address,Header,Valid.
-
-> wr broadcast transaction struct   : Data,Address,Header,Valid.
+> each transactions has the following struct : Data,Address,Header,Valid.
 
 > Tzahi Shimi -> TBD , consider working with unified command structure , or divide between rd and wr 
 
@@ -74,8 +66,8 @@ The core interface supports transaction that are consisted from valid ,opcode, a
 | C2F_to_core_valid| Output | valid transaction indication |
 | C2F_to_core_opcode[1:0]  | Output | Command type -  RD=00 , RD_RSP=01 ,WR=10 , WR_BCAST=11 |
 | C2F_to_core_threadID[1:0]  | Output | threadID |
-
-> todo - explain why we ommited the address bits   
+| C2F_to_core_data[DATA_WIDTH-1:0]  | Output | read response data |
+> C2F_to_core_address is not necessery , because the thread already knows the read address .
 
 | Signal Name | Direction  | Description |
 | :-----: | :-: | :-: |
@@ -96,8 +88,9 @@ The core interface supports transaction that are consisted from valid ,opcode, a
 
 The request will be stored in one of the entries in the relevant buffer ,will be pending for execution . 
 Core requests stored in C2F buffer .
->> Core requests (RD_REQ,WR, WR_BCAST).add comment about read response form ring 
+>> Core requests = RD_REQ,WR, WR_BCAST
 Requests from the ring , that are relevant for the core, stored in F2C 
+>> Ring requests = RD_RSP.
 each slot in the buffer , hold one state from the following : FREE, WRITE, READ, READ_PRGRS ,READ_RDY
 > FREE indicates the slot is empty
 > WRITE indicates the request type is write
@@ -139,16 +132,18 @@ Then the data & accordance address & threadID sends to the core ,in order to get
 # **Additional ordering and starvation issues**
 
 1. Request should be sent on the ring in the order they come in from the core.
-3. Pending read requests in the C2F buffer , would be commit immediately when a matching read response received .
-> No need for re order - because it keeps only read commands  .
-4. Pending request in F2C buffer , should be commit in the order they were sent.  
-5. The core thread will not send any request , until it get responded to his first read request.  
-6. When C2F buffer is full, send a stall signal to the core.
-7. When the RC gets a transaction that it cannot handle, whether it is not the addressee or its relevant buffer is full, the incoming transaction will be forwarded immediately. 
-> ABD - please Re-phrase. "cannot handle" is not the correct term. see check req address offset.  
-> יצאנו כאן מנקודת הנחה שהקונטרולר שלנו מחזיק באפר פאבריק_לקור בשביל להחזיק בבטן בקשות שהקור לא יכול לבצע באותו רגע ., לכן אם הבאפר הזה מתמלא ומגיעה בקשה ששייכת לקור , נעביר אותה עוד סיבוב .  וזה מה שהתכוונו בסעיף 7 כאן . 
+2. Pending read requests in the C2F buffer , would change their state to RDY when a matching read response received , and in the next cycle they can be sent to the ring .
+> No need for re order - because it keeps only read commands - read commands doesn't invoke dependcies issues.
+3. Pending request in F2C buffer , should be commit in the order they were sent.  
+4. The core thread will not send any request , until it get responded to his first read request.  
+5. When C2F buffer is full, raise a stall signal .
+6. When the RC gets a transaction that it is not the addresee , the incoming transaction will be forwarded immediately. 
+7. When the RC gets a transaction that it cannot handle, because its relevant buffer is full, the incoming transaction will be forwarded immediately. 
+8. In order to certify progress , and to avoid deadlocks , it is necessary that at least one of every four cycles , would be invalid . 
+> would be certified by that each RC would count the cases when it receives invalid request from the ring input , and it send a valid request to the ring output . 
+> when this counter reach 4 , the RC must send a nop .( in that case ,also reset the counter)
+> this counter would be reset in case the RC send to the ring input invalid request. 
 
-8. In order to certify progress , and to avoid deadlocks , it is necessary that at least one of every four cycles , would be invalid . [counting or not counting forwarding transactions - TBD] 
 > ABD - we will talk more about it. whatever we decide we need to write a well defined and explained paragraph about it.
 
 
