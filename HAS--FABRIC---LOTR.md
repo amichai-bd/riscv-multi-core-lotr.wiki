@@ -5,8 +5,11 @@ The LOTR is the 'Fabric' - the "top-level" of the design.
 2. Instantiates the pair (core&rc) in the fabric and connects all the RC to each other in a ring architecture.
 
 ***  
-## Main components:
-### _**Cores**_  
+## Main components:  
+![image](https://user-images.githubusercontent.com/81047407/117189632-179abe80-ade7-11eb-9919-f43245389e73.png)  
+
+
+### _**GPC_4T - Cores**_  
 Each core has 4 threads -> IPC (Instruction Per Cycle) of each thread is 1/4.  
 Each core has direct access to its own local 4KB SRAM memories - I_MEM & D_MEM. (Instruction & Data)  
 When a Load/Store instruction is targeting a "non-local" memory region (outside the 4k local memory),  
@@ -33,6 +36,10 @@ The RC will arbitrate the requests to the FABRIC.
 3. F2C RD_RSP that wants to return to the origin core RD request.
 
 ***  
+
+![image](https://user-images.githubusercontent.com/81047407/117189342-c5599d80-ade6-11eb-90e5-b0ee1b3ccbfe.png)
+
+***
 ## The Address Space
 Each LOAD/STORE request has a 32-bit address.  
 The address may be a "Local" address or a "Pear" address.  
