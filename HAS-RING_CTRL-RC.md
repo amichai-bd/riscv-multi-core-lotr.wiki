@@ -58,31 +58,31 @@ The core interface supports transaction that are consisted from valid ,opcode, a
   
 | Signal Name | Direction  | Description |
 | :-----: | :-: | :-: |
-| C2F_ReqValid| Input | valid transaction indication |
-| C2F_ReqOpcode[1:0]  | Input | Command type -  RD=00 , RD_RSP=01 ,WR=10 , WR_BCAST=11 |
-| C2F_ReqThreadID[1:0]  | Input | threadID |
+| C2F_ReqValidQ500H| Input | valid transaction indication |
+| C2F_ReqOpcodeQ500H[1:0]  | Input | Command type -  RD=00 , RD_RSP=01 ,WR=10 , WR_BCAST=11 |
+| C2F_ReqThreadIDQ500H[1:0]  | Input | threadID |
 | C2F_ReqAddressQ500H[ADDR_WIDTH-1:0] | Input | Request address  |
 | C2F_ReqDataQ500H[DATA_WIDTH-1:0] | Input | Write request data |
 |       |      |       |
-| C2F_RspValid| Output | valid transaction indication |
-| C2F_RspOpcode[1:0]  | Output | Command type -  RD=00 , RD_RSP=01 ,WR=10 , WR_BCAST=11 |
-| C2F_RspThreadID[1:0]  | Output | threadID |
+| C2F_RspValidQ502H| Output | valid transaction indication |
+| C2F_RspOpcodeQ502H[1:0]  | Output | Command type -  RD=00 , RD_RSP=01 ,WR=10 , WR_BCAST=11 |
+| C2F_RspThreadIDQ502H[1:0]  | Output | threadID |
 | C2F_RspDataQ502H[DATA_WIDTH-1:0]  | Output | read response data |
-> C2F_RspAddressQ502H is not necessery , because the thread already knows the read address .
 | C2F_RspStall | Output | Disable the core from sending more commands |
+> C2F_RspAddress is not necessery , because the thread already knows the read address .
 
 | Signal Name | Direction  | Description |
 | :-----: | :-: | :-: |
 |   |   |   |
-| F2C_RspValid| Input | valid transaction indication |
-| F2C_RspOpcode[1:0] | Input | Command type -  CRD=00 , RD_RSP=01 ,WR=10 , WR_BCAST=11  |
+| F2C_RspValidQ500H| Input | valid transaction indication |
+| F2C_RspOpcodeQ500H[1:0] | Input | Command type -  CRD=00 , RD_RSP=01 ,WR=10 , WR_BCAST=11  |
 | F2C_RspAddressQ500H[ADDR_WIDTH-1:0] | Input | Request address  |
 | F2C_RspDataQ500H[DATA_WIDTH-1:0] | Input | Write request data |
 |   |   |   |
-| F2C_ReqValid| Output | valid transaction indication |
-| F2C_ReqOpcode[1:0]  | Output | Command type -  RD=00 , RD_RSP=01 ,WR=10 , WR_BCAST=11 |
-| F2C_ReqAddressQ502HADDR_WIDTH-1:0] | Output | Request address  |
-| F2C_ReqDataQ502H[DATA_WIDTH-1:0] | Output | Write request data |
+| F2C_ReqValidQ502H | Output | valid transaction indication |
+| F2C_ReqOpcodeQ502H[1:0]  | Output | Command type -  RD=00 , RD_RSP=01 ,WR=10 , WR_BCAST=11 |
+| F2C_ReqAddressQ502H [ADDR_WIDTH-1:0] | Output | Request address  |
+| F2C_ReqDataQ502H [DATA_WIDTH-1:0] | Output | Write request data |
 
 # **Command Execution**
 
@@ -111,13 +111,13 @@ The interface has two parts - The input bus and the output bus.
 
 | Signal Name | Direction  | Description |
 | :-----: | :-: | :-: |
-| RingInputValid | Input | valid transaction indication |
-| RingInputOpcode[1:0]  | Input | Command type - RD=00 , RD_RSP=01 ,WR=10 , WR_BCAST=11|
+| RingInputValidQ500H | Input | valid transaction indication |
+| RingInputOpcodeQ500H[1:0]  | Input | Command type - RD=00 , RD_RSP=01 ,WR=10 , WR_BCAST=11|
 | RingInputAddressQ500H[ADDR_WIDTH-1:0] | Input | Request address  |
 | RingInputDataQ500H[DATA_WIDTH-1:0] | Input | Write request data |
 |       |      |       |
-| RingOutputValid | Output | valid transaction indication |
-| RingOutputOpcode[1:0] | Output | Command type -  RD=00 , RD_RSP=01 ,WR=10 , WR_BCAST=11|
+| RingOutputValidQ502H | Output | valid transaction indication |
+| RingOutputOpcodeQ502H[1:0] | Output | Command type -  RD=00 , RD_RSP=01 ,WR=10 , WR_BCAST=11|
 | RingOutputAddressQ502H[ADDR_WIDTH-1:0] | Output | Request address  |
 | RingOutputDataQ502H[DATA_WIDTH-1:0] | Output | Write request data |
 
