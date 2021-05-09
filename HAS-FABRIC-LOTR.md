@@ -25,10 +25,11 @@ Each ring_ctrl has 2 interfaces:
 Each request that "belongs" to the core will enter one of the 2 buffers:  
 **C2F (Core2Fabric):**
 1. RD/WR - request from core to Fabric or
-2. RD_RSP - returns the data the CORE RD requested. (Data was read from a different core memory)
-**F2C (Fabric2Core) :**  
-1. RD/WR - request from Fabric to Core. (that originated in a different core.)
-2. RD_RSP - Returns the data the Fabric requested to read.
+2. RD_RSP - returns the data the CORE RD requested. (Data was read from a different core memory)  
+
+**F2C (Fabric2Core) :**    
+1. RD/WR - request from Fabric to Core. (that originated in a different core.)  
+2. RD_RSP - Returns the data the Fabric requested to read.  
 
 The RC will arbitrate the requests to the FABRIC.
 1. A Ring input request that is not targeting this core
