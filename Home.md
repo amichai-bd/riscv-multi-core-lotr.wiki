@@ -9,6 +9,7 @@ The 4 main components: GPC_4T, RC, LOTR, SW-Stack
 Core HAS:  https://github.com/amichai-bd/riscv-multi-core-lotr/wiki/HAS-CORE-GPC_4T  
 Core MAS:  https://github.com/amichai-bd/riscv-multi-core-lotr/wiki/MAS-CORE-GPC_4T  
 Writing in `Systemverilog`- in a "process agnostic" way - Compliant for Simulation, FPGA, ASIC.
+GPC - General Purpose Compute Unit  
 - 5 stage pipeline Core.  
 - 4 HW Threads.   
 - Supporting the RV32I/E ISA.  
