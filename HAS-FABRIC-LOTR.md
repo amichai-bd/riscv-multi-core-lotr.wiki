@@ -1,8 +1,8 @@
 # LOTR - Lord Of The Ring
 ## General-Description
 The LOTR is the 'Fabric' - the "top-level" of the design.  
-1. Connects and pairs each 'core' to an 'RC' (ring controller).
-2. Instantiates the pair (core&rc) in the fabric and connects all the RC to each other in a ring architecture.
+1. Connects and pairs each 'core' to an 'RC' (ring controller) - LOTR_TILE
+2. Instantiates the LOTR_TILE (core&rc) in the fabric and connects all the TILE RC to each other in a ring architecture.
 
 ***  
 ## Main components:  
@@ -52,7 +52,7 @@ The 32-bit address will be designed
 
 * Memory Offset:  
 Address[13:0] - 14 bit offset to access up to 16KB of D_MEM/I_MEM of each core. (32 KB = 16KB D_MEM + 16KB I_MEM)
-In case we want as many cores as possible we might want to use 4KB of memory. (2KB Data + 2KB Instrction)
+In case we want as many cores as possible we might want to use 4KB of memory. (2KB Data + 2KB Instruction)
 * CR/D_MEM/I_MEM:  
 Address[15:14] - 2 bit to determine the request destination.  
 2'b00 - I_MEM (instruction memory) - SRAM.  
@@ -71,7 +71,7 @@ NOTE - We may add in the future the option to access memory outside the fabric -
 *** 
 ## _**Address Aliasing**_  
 Using the reserved CORE_ID we can access the cores local memory with LOAD/STORE with 3 different addresses: 
-1. 8'b????_???? - LOAD/STORE Using the correct local core ID. (which is stored in of of the CR(Control register)  
+1. 8'b????_???? - LOAD/STORE Using the correct local core ID. (which is stored in the CR(Control Register)  
 2. 8'b0000_0000 - LOAD/STORE request with a '0 in the "core ID" - the request will always "match" and access the local memory - D_MEM or CR.  
 3. 8'b1111_1111 - STORE (not LOAD) request has a '1 "core ID" - the request will "match" and access the local memory +   
 the request will be sent to the fabric and will match **all** the other cores on the Fabric.   
