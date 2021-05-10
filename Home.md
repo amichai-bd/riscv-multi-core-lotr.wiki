@@ -33,8 +33,8 @@ Writing in `SystemVerilog`- in a "process agnostic" way.
 ## LOTR - Lord-Of-The-Ring  - Fabric (integration model)
 LOTR HAS: https://github.com/amichai-bd/riscv-multi-core-lotr/wiki/HAS-FABRIC-LOTR  
 The LOTR is the 'Fabric' - the "top-level" of the design.
-1. Connects and pairs each 'core' to an 'RC' (ring controller).
-2. Instantiates the pair (core&rc) in the fabric and connects all the RC to each other in a ring architecture.  
+1. Connects and pairs each 'core' to an 'RC' (ring controller) - LOTR_TILE.
+2. Instantiates the LOTR_TILE (core&rc) in the fabric and connects all the TILE RC to each other in a ring architecture.  
 
 ![image](https://user-images.githubusercontent.com/81047407/117139027-6b3fe480-adb4-11eb-9e2f-6c64a921c99a.png)
 
