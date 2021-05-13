@@ -4,9 +4,9 @@
 # Data Memory Layout
 > Layout per core, low to high
 
-Shared memory
-Thread-local data region (e.g. heap, globals): d0, d1, d2, d3
-Thread-local stacks: s0, s1, s2, s3
+* Shared memory
+* Thread-local data region (e.g. heap, globals): d0, d1, d2, d3
+* Thread-local stacks: s0, s1, s2, s3
 
 > Size of each region TBD. May be configurable?
 
