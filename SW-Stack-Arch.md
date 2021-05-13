@@ -54,3 +54,5 @@ Architectural constraints: memory is loaded into I-MEM and PC (instruction point
 * Thread ID: may be better to include core ID (exact structure TBD)
 * Capability enumeration: data memory base offset, data memory size, MMIO space offset, instruction memory size (+base?), architecture variant (e.g. I or E)
 > For now this is not important, but may be useful for software portability
+* Size of D_MEM
+> Possible representations: lowest reserved bit (e.g. for 12 for 4K), valid mask (e.g. 0xFFF for 4K) or size (e.g. 0x1000 for 4K)
