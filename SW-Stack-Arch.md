@@ -27,14 +27,19 @@
 > Open: do stacks have to be the same size for all threads?
 
 # Entry Point Flow
+
+Register names in this section are taken from Assembly programmer's handbook in RISC-V spec. Refer to the table there for register names.
+
 Architectural constraints: memory is loaded into I-MEM and PC (instruction pointer) points to address 0 on all threads.
+
 1. Initialize registers to zero
 2. Read thread ID (annotate as `tid`)
 3. Reset stack pointer: `sp = BASE + STACK_BASE_OFFSET + tid * STACK_SIZE`
 4. Reset global data pointer: `gp = BASE + SHARED_BASE_OFFSET`
 5. Reset thread pointer: `tp = BASE + TLS_BASE_OFFSET + tid * TLS_SIZE`
-6. Set thread ID to user code entry point: `a0 = tid`
-7. Call user code entry point
+> Open: what about frame pointer (analogous to x86's ebp)?
+6. Call user code entry point (with arguments)
+> Open: user code arguments?
 
 > TODO: use one main as regular software? May do something similar to Arduino's setup()/loop() approach
 
@@ -44,15 +49,16 @@ Architectural constraints: memory is loaded into I-MEM and PC (instruction point
 
 > TODO: check interface details
 
-> Register names are taken from Assembly programmer's handbook in RISC-V spec. Refer to the table there for register names
-
 # Opens and future ideas
 * Configurable memory region sizes
 > Build time option?
 
 # Possible requirements from HW
 * Thread ID: may be better to include core ID (exact structure TBD)
-* Capability enumeration: data memory base offset, data memory size, MMIO space offset, instruction memory size (+base?), architecture variant (e.g. I or E)
-> For now this is not important, but may be useful for software portability
-* Size of D_MEM
-> Possible representations: lowest reserved bit (e.g. for 12 for 4K), valid mask (e.g. 0xFFF for 4K) or size (e.g. 0x1000 for 4K)
+* Capability enumeration:
+    * Data memory base offset
+    * MMIO space offset
+    * instruction memory size (+base?)
+    * Size of D_MEM. Possible representations: lowest reserved bit (e.g. for 12 for 4K), valid mask (e.g. 0xFFF for 4K) or size (e.g. 0x1000 for 4K)
+    * Architecture variant (e.g. I or E)
+    > For now this is not important, but may be useful for software portability
