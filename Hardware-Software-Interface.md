@@ -1,11 +1,17 @@
 In this page the interface between hardware and software will be defined.
 
+# Reset state
+> TODO: are registers initialized on reset?
+
+Program counter (PC) points to address 0 (base of I_MEM).
+> TODO: verify that
+
+> TODO: state of D_MEM?
+
 # Memory access
-Unless otherwise specified, memory is access TBD.
+Unless otherwise specified, memory is access little endian.
 
-> TODO: big/little endian
-
-Memory accesses must be aligned to 32 bits. Invalid accesses lead to an exception.
+Addresses must be aligned to 32 bits. Invalid accesses lead to an exception.
 
 Access out of accessible memory behavior TBD.
 
@@ -31,7 +37,7 @@ Bits that are not defined are reserved and must be zero.
 
 Invalid access (e.g. write to read-only, access non-existent CR, invalid bits) behavior TBD.
 
-> TODO: throw exception, abort (read constant, write ignored). Drill deeper into details? (e.g. non-existent CR vs. reserved bit set)
+> TODO: exception, abort (read constant, write ignored). Drill deeper into details? (e.g. non-existent CR vs. reserved bit set)
 
 | Offset | Name | Access type | Description | Structure | Comments |
 | --- | --- | --- | --- | --- | --- |
