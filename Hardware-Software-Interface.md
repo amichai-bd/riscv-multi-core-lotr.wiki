@@ -39,7 +39,9 @@ Invalid access (e.g. write to read-only, access non-existent CR, invalid bits) b
 | Offset | Name | Access type | Description | Structure | Comments |
 | --- | --- | --- | --- | --- | --- |
 | `0` | ADDRESS_BITS | RO | Number of bits required to address entities | `MEMORY_OFFSET_BITS[7:0]` | |
-| `4` | WHOAMI | RO | Agent and thread ID of the current thread | `AGENT_ID[31:24] \| THREAD_ID[1:0]` | |
+| `4` | MY_THREAD_ID | RO | Current thread's thread ID | `THREAD_ID[1:0]` | |
+| `8` | MY_AGENT_ID | RO | Current thread's agent ID | `AGENT_ID[7:0]` | |
+| `c` | SUPPORTED_ARCH | RO | Reports which architecture extensions are supported by the core | | There should be a bit for each official extension (e.g. Zicsr, M, A). Open: how to report the base architecture (32/64/128 I/E)? |
 | | THREADi_CTL | RW | Sends control commands to thread `i` | TBD | `i=0...3`. Control commands may include: reset, pause, resume, behavior in case of exception |
 | | THREADi_STATUS | RO | Status of thread `i` | TBD | |
 | | THREADi_EXCEPTION_CODE | RO | If an exception occurred, exception code of thread `i` | TBD | |
