@@ -42,8 +42,9 @@ Invalid access (e.g. write to read-only, access non-existent CR, invalid bits) b
 | `4` | MY_THREAD_ID | RO | Current thread's thread ID | `THREAD_ID[1:0]` | |
 | `8` | MY_AGENT_ID | RO | Current thread's agent ID | `AGENT_ID[7:0]` | |
 | `c` | SUPPORTED_ARCH | RO | Reports which architecture extensions are supported by the core | | There should be a bit for each official extension (e.g. Zicsr, M, A). Open: how to report the base architecture (32/64/128 I/E)? |
-| | THREADi_CTL | RW | Sends control commands to thread `i` | TBD | `i=0...3`. Control commands may include: reset, pause, resume, behavior in case of exception |
+| | THREADi_CTL | RW | Sends control commands to thread `i` | TBD | `i=0...3`. Control commands may include: reset PC, freeze, resume, behavior in case of exception |
 | | THREADi_STATUS | RO | Status of thread `i` | TBD | |
-| | THREADi_EXCEPTION_CODE | RO | If an exception occurred, exception code of thread `i` | TBD | |
-| | THREADi_PC | RO | If an exception occurred, value of PC of thread `i` | | |
-| | THREADi_Xj | RO | If an exception occurred, value of register `xj` of thread `i` | | `j=0...31` |
+| | THREADi_EXCEPTION_CODE | RO | Exception code of thread `i` | TBD | |
+| | THREADi_PC | RO | PC of thread `i` | | |
+| | THREADi_REG_ID | RW | Number of register to read from thread `i` | `reg[4:0]` | |
+| | THREADi_REG_DATA | RO | Value of register `THREADi_REG_ID.reg` | `data[31:0]` | Opens: what if thread is running? Should it be RW? |
