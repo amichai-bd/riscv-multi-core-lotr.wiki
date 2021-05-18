@@ -38,8 +38,8 @@ Invalid access (e.g. write to read-only, access non-existent CR, invalid bits) b
 
 | Offset | Name | Access type | Description | Structure | Comments |
 | --- | --- | --- | --- | --- | --- |
-| | ADDRESS_BITS | RO | Number of bits required to address entities | `SHARED_MEMORY_OFFSET_BITS[23:16] \| MEMORY_OFFSET_BITS[15:8] \| CORE_ID_BITS[7:0]` | |
-| | WHOAMI | RO | Core and thread ID of the current thread | `CORE_ID[31:2] \| THREAD_ID[1:0]` | Actual number of `CORE_ID` bits is read from `ADDRESS_BITS.CORE_ID_BITS`. If not all bits are needed, upper bits are reserved |
+| `0` | ADDRESS_BITS | RO | Number of bits required to address entities | `MEMORY_OFFSET_BITS[7:0]` | |
+| `4` | WHOAMI | RO | Agent and thread ID of the current thread | `AGENT_ID[31:24] \| THREAD_ID[1:0]` | |
 | | THREADi_CTL | RW | Sends control commands to thread `i` | TBD | `i=0...3`. Control commands may include: reset, pause, resume, behavior in case of exception |
 | | THREADi_STATUS | RO | Status of thread `i` | TBD | |
 | | THREADi_EXCEPTION_CODE | RO | If an exception occurred, exception code of thread `i` | TBD | |
