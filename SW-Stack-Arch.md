@@ -21,44 +21,47 @@
 * `SHARED_BASE_OFFSET` - base address of data memory
 * `TLS_BASE_OFFSET` - start of thread-local storages
 * `TLS_SIZE` - size of one thread-local storage area (there are 4)
-> Open: does it have to be the same size for all threads?
 * `STACK_BASE_OFFSET` - start of stacks region
 * `STACK_SIZE` - size of single thread stack
-> Open: do stacks have to be the same size for all threads?
 
-# Entry Point Flow
+> In current version all sections have the same size. Should it change in the future?
+
+# Reset flow
 
 Register names in this section are taken from Assembly programmer's handbook in RISC-V spec. Refer to the table there for register names.
 
 Architectural constraints: memory is loaded into I-MEM and PC (instruction pointer) points to address 0 on all threads.
 
+0. Clear pipeline with `nop`s
+> 5 `nop`s should be enough for now
 1. Initialize registers to zero
-2. Read thread ID (annotate as `tid`)
-3. Reset stack pointer: `sp = BASE + STACK_BASE_OFFSET + tid * STACK_SIZE`
-4. Reset global data pointer: `gp = BASE + SHARED_BASE_OFFSET`
-5. Reset thread pointer: `tp = BASE + TLS_BASE_OFFSET + tid * TLS_SIZE`
-> Open: what about frame pointer (analogous to x86's ebp)?
-6. Call user code entry point (with arguments)
-> Open: user code arguments?
+2. Read thread ID from CR space (annotate as `tid`)
+> CR space base address: `AGENT_ID=0`, `region=CR`. Offset TBD
+3. Reset stack pointer: `sp = BASE + STACK_BASE_OFFSET + tid * STACK_SIZE + STACK_SIZE - 4`
+3. Reset frame pointer: `fp = sp`
+> TODO: initialize first stack element?
+5. Reset global data pointer: `gp = BASE + SHARED_BASE_OFFSET`
+6. Reset thread pointer: `tp = BASE + TLS_BASE_OFFSET + tid * TLS_SIZE`
+7. Call user setup handler
+8. Call user loop handler in a loop, until it returns reset indication
+9. Reset
 
-> TODO: use one main as regular software? May do something similar to Arduino's setup()/loop() approach
+> TODO: how should reset be implemented?
 
-> TODO: is graceful termination needed?
+## User code entry points
 
-> TODO: what will be in ra (return address)? If it's one main, perhaps reset/trap should be used. Other approaches may be more appropriate
+Available entry points:
+1. User setup handler - called once on reset (initialization)
+2. User loop handler - called in an infinite loop after setup handler was invoked (actual execution)
 
-> TODO: check interface details
+Arguments:
+* Thread ID
+* TLS base pointer
+* TLS size
+* Global data pointer
+* Global data size
+* CR space pointer
 
 # Opens and future ideas
 * Configurable memory region sizes
 > Build time option?
-
-# Possible requirements from HW
-* Thread ID: may be better to include core ID (exact structure TBD)
-* Capability enumeration:
-    * Data memory base offset
-    * MMIO space offset
-    * instruction memory size (+base?)
-    * Size of D_MEM. Possible representations: lowest reserved bit (e.g. for 12 for 4K), valid mask (e.g. 0xFFF for 4K) or size (e.g. 0x1000 for 4K)
-    * Architecture variant (e.g. I or E)
-    > For now this is not important, but may be useful for software portability
