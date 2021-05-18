@@ -1,9 +1,9 @@
-# Fantastic4 Core Design - RV32I/E  
+# Fantastic4 Core Design - RV32E  
 Fantastic4 is a RISC-V based GPC_4t - General Purpose Compute Unit with 4 physical Threads
 
 ## Fantastic4 General Description
 Our _Fantastic 4_ Project, named after Marvel Comics superhero team, is an implementation of a RISC-V 32I/E  base integer **Core** .
-In this design, there will be a single core with 4 main threads(Thus the name "Fantastic 4 Threads")
+In this design, there will be a single core with 4 hardware controlled main threads with 16 registers for each thread(Thus the name "Fantastic 4 Threads")
 The goal of this project is to study the RISC-V instruction set and then to design and implement a minimal RV32I/E Core that supports all the instructions.
 Additional features will be added if time permits. The design will be synthesized, and the design implemented on an FPGA.
 
@@ -12,11 +12,26 @@ Additional features will be added if time permits. The design will be synthesize
 RISC-V is an open-source base-integer instruction set architecture (ISA) based on established reduced instruction set computer (RISC) principles. It is a classic RISC architecture rebuilt for modern times. At its heart is an array of 32 registers containing the processor's running state, the data is immediately operated on, and housekeeping information.  RISC-V comes in 32-bit and 64-bit variants, with register size changing to match.
 The project began in 2010 at the University of California, Berkeley along with many volunteer contributors not affiliated with the university. It was originally designed to support computer architecture research and education but eventually in nowadays used for industry and many other uses.
 
+## HAS Design schematics
+The Main units in the project - the _fantastic4 _Core and the memory that splits to instruction and data memory modules, as seen in a HAS schematic : 
+![HAS](https://user-images.githubusercontent.com/81635109/115765612-aa7f3600-a3af-11eb-846c-f4e68b18ebc1.jpg)
+
+---  
+
+## The units
+### Core:
+Four threaded RISC-V32I based pipeline core.
+
+### Instruction Memory:
+instructions of the program in shape of 32 bit vector is passed to the core according to the address the core supplies.
+
+### Data Memory:
+Data to be read is passed from this module to the core and data to be written is passed from the core to this module.
 
 ## MAS Design schematics
 ### General:
 
-This schematics (not final) are the MAS CORE design of the **_Fantastic4_** pipeline Core. More information plus zoom-in on each stage in the next section.
+This schematics (not final) are the MAS CORE design of the **_Fantastic4_** pipe line Core. More information plus zoom-in on each stage in the next section.
 
 <img src="https://user-images.githubusercontent.com/81635109/115972099-21096880-a555-11eb-9bff-8ff7f432a121.jpg" width="2000" height="400">
 ---  
