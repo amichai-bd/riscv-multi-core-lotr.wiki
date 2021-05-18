@@ -9,12 +9,9 @@ Program counter (PC) points to address 0 (base of I_MEM).
 > TODO: state of D_MEM?
 
 # Memory access
-Unless otherwise specified, memory is access little endian.
-
-Addresses must be aligned to 32 bits. Invalid accesses lead to an exception.
+Unless otherwise specified, the core works in little endian. Addresses must be aligned to 32 bits. A misaligned access throws an exception.
 
 Access out of accessible memory behavior TBD.
-
 > TODO: exception, abort (writes ignored, reads constant)
 
 # Exceptions
