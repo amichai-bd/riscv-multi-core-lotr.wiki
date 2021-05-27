@@ -35,7 +35,7 @@ Invalid access (e.g. write to read-only, access non-existent CR, invalid bits) b
 
 | Offset            | Name                    |Type| Description                                                     | Structure  | Comments  |
 | ---               | ---                     | -- | ---                                                             | ---        | ---       |
-| `0`               | ADDRESS_BITS            | RO | Number of bits required to address entities                     | `[7:0]`    |           |
+| `0`               | ADDRESS_BITS            | RO | Number of bits required to address entities                     | `[7:0] MEMORY_OFFSET_BITS`    | `MEMORY_OFFSET_BITS` indicates the number of bits in D_MEM/I_MEM offset          |
 | `4`               | MY_THREAD_ID            | RO | Current thread's thread ID                                      | `[1:0]`    | The thread id value will be acording to the thread doing the load(RD)|
 | `8`               | MY_AGENT_ID             | RO | Current thread's agent ID                                       | `[7:0]`    |           |
 | `c`               | SUPPORTED_ARCH          | RO | Reports which architecture extensions are supported by the core | `[31:0]`   | There should be a bit for each official extension (e.g. Zicsr, M, A). Open: how to report the base architecture (32/64/128 I/E)? |
