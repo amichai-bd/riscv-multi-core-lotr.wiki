@@ -3,6 +3,8 @@ In this page the interface between hardware and software will be defined.
 # Reset state
 Program counter (PC) points to address 0 (base of I_MEM). The rest of the core state is undefined (including D_MEM, registers and pipeline).
 
+> TODO: at reset only one thread should be running (otherwise initialization becomes impossible or very difficult at the very least)
+
 # Memory access
 Unless otherwise specified, the core works in little endian. Addresses must be aligned to 32 bits. A misaligned access throws an exception.
 
