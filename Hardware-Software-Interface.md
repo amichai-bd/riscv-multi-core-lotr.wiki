@@ -11,9 +11,19 @@ Unless otherwise specified, the core works in little endian. Addresses must be a
 Access out of accessible memory behavior TBD.
 > TODO: exception, abort (writes ignored, reads constant)
 
+# Privilege levels
+
+Currently the core runs in M-mode. Other privilege levels are not supported.
+
 # Exceptions
 
-> TODO
+Exception codes are found in privileged spec section 3.1.16 (table 3.6).
+
+> TODO: copy-paste table?
+
+## Custom exceptions
+
+> TODO: custom exceptions are supported in standard (see table). If needed, they will be documented in the table below:
 
 | Code | Name | Description |
 | --- | --- | --- |
