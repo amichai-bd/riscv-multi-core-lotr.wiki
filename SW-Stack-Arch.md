@@ -1,34 +1,49 @@
 # References
 * RISC-V unprivileged ISA chapter 25 (Assembly programmer's handbook)
 
-# Data Memory Layout
-> Layout per core, low to high
+# Default Data Memory Layout
 
-* Shared memory
-* Thread-local data region (e.g. heap, globals): d0, d1, d2, d3
-* Thread-local stacks: s0, s1, s2, s3
+> Sizes and offsets are calculated for 2k D_MEM. Use relative size to calculate the size for other sizes
 
-> Size of each region TBD. May be configurable?
+| Offset | Size |    Region     | Relative size |
+|--------|------|---------------|---------------|
+|   1936 |  112 | Stack[3]      | 7/128         |
+|   1824 |  112 | Stack[2]      | 7/128         |
+|   1712 |  112 | Stack[1]      | 7/128         |
+|   1600 |  112 | Stack[0]      | 7/128         |
+|   1264 |  336 | Local data[3] | 21/128        |
+|    928 |  336 | Local data[2] | 21/128        |
+|    592 |  336 | Local data[1] | 21/128        |
+|    256 |  336 | Local data[0] | 21/128        |
+|    128 |  256 | Global data   | 1/8 (including GPC params) |
+|     96 |   32 | GPC params[3] | Absolute size              |
+|     64 |   32 | GPC params[2] | Absolute size              |
+|     32 |   32 | GPC params[1] | Absolute size              |
+|      0 |   32 | GPC params[0] | Absolute size              |
 
-> TODO: proper diagram
+Notes about global data:
+* GPC params are stolen from the global data. Its relative size includes the GPC params
+* GPC params have an absolute size
+* Global data must be big enough to contain GPC params. For the default configuration this implies that D_MEM must be at least 1k
+
 
 ## Definitions
-### Terminology
-* TLS - thread-local storage: a chunk of data for thread-local runtime data (e.g. heap)
 
 ### Variables
 * `BASE` - base address of data memory (defined in HW)
-* `SHARED_BASE_OFFSET` - base address of data memory
-> `SHARED_BASE_OFFSET = BASE`
-* `SHARED_SIZE` - size of shared memory region
-* `TLS_BASE_OFFSET` - start of thread-local storage
-> `TLS_BASE_OFFSET = SHARED_BASE_OFFSET + SHARED_SIZE`
-* `TLS_SIZE` - size of one thread-local storage area (there are 4)
-* `STACK_BASE_OFFSET` - start of stacks region
+* `GLOBAL_DATA_BASE` - base address of data memory
+> `GLOBAL_DATA_BASE = BASE + 4 * GPC_PARAMS_SIZE`
+* `GLOBAL_DATA_SIZE` - size of shared memory region
+* `GPC_PARAMS_BASE` - base address of GPC params
+> `GPC_PARAMS_BASE = GLOBAL_DATA_BASE`
+* `GPC_PARAMS_SIZE` - size of a single GPC params struct
+> `GPC_PARAMS_SIZE = 32`
+* `LOCAL_DATA_BASE` - start of thread-local storage
+> `LOCAL_DATA_BASE = GLOBAL_DATA_BASE + GLOBAL_DATA_SIZE`
+* `LOCAL_DATA_SIZE` - size of one thread-local storage area (there are 4)
+* `STACK_BASE` - start of stacks region
 * `STACK_SIZE` - size of single thread stack
-> `STACK_BASE_OFFSET = TLS_BASED_OFFSET + 4 * TLS_SIZE`
-
-> In current version all sections have the same size. Should it change in the future?
+> `STACK_BASE = LOCAL_DATA_BASE + 4 * LOCAL_DATA_SIZE`
 
 # Software stack work
 
@@ -49,21 +64,21 @@ Entry point flow is divided as follows:
 2. Initialize registers to zero
 > TODO: is this really needed? Can be removed if not
 3. Read thread ID from CR space (annotate as `tid`)
-> CR space base address structure: `AGENT_ID=0`, `region=CR`. Offset `TBD`
-
-> TODO: read memory size and use it to calculate actual region sizes and base offset
-3. Reset stack pointer: `sp = BASE + STACK_BASE_OFFSET + tid * STACK_SIZE + STACK_SIZE - 4`
-4. Reset frame pointer: `fp = sp`
-5. Write 0 into address at `sp`
-6. Reset global pointer: `gp = BASE + SHARED_BASE_OFFSET`
-7. Reset thread pointer: `tp = BASE + TLS_BASE_OFFSET + tid * TLS_SIZE`
-8. If `tid == 0`:
+> See hardware-software interface page for offset
+4. Reset stack pointer: `sp = BASE + STACK_BASE + tid * STACK_SIZE + STACK_SIZE - 4`
+5. Reset frame pointer: `fp = sp`
+6. Calculate GPC params offset: `GPC_PARAMS = GPC_PARAMS_BASE * tid * GPC_PARAMS_SIZE`
+7. Fill GPC params (see other calculations below)
+8. Reset global pointer: `gp = GLOBAL_DATA_BASE + 4 * GPC_PARAMS_SIZE`
+9. Reset thread pointer: `tp = LOBAL_DATA_BASE + tid * LOCAL_DATA_SIZE`
+> TODO: revise everything below (will we have this scheme in the end?)
+9. If bootstrap thread:
     1. Call global setup handler
-    2. Write `1` into `gp + SHARED_BASE + SHARED_SIZE - 4`
-9. Else:
-    1. Wait until `gp + SHARED_BASE + SHARED_SIZE - 4` is not zero
-10. Call local setup handler
-11. Call loop handler in an infinite loop
+    2. Wake up other threads
+10. Else:
+    1. Wait until woken up
+11. Call local setup handler
+12. Call loop handler in an infinite loop
 
 > TODO: how should reset be implemented?
 
@@ -74,15 +89,16 @@ Available entry points:
 1. Local setup handler - called once per thread after global setup handler
 2. Loop handler - called in an infinite loop after setup handler was invoked (actual execution)
 
-Arguments:
-* Thread ID
-* TLS base pointer
-* TLS size
-* Global data pointer
-* Global data size
-* CR space pointer
+## GPC params:
+
+|       Name       | Offset |          Description           |
+|------------------|--------|--------------------------------|
+| tid              |      0 | Current thread ID              |
+| global_data      |      4 | Global data base               |
+| global_data_size |      8 | Global data size               |
+| local_data_base  |     12 | Local data base                |
+| local_data_size  |     16 | Local data size                |
+| reserved[3]      |     20 | Reserved fields (must be zero) |
 
 # Opens and future ideas
-* Configurable memory region sizes
-> Build time option?
 * Current design seems broken: there is probably no way to guarantee that all threads will wait until global initialization is finished (there is no way to ensure that shared memory is initialized when all threads reach that point). Perhaps it requires a change in hardware (e.g. start only one thread per core and let it start the others when ready)
