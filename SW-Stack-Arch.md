@@ -89,7 +89,7 @@ Available entry points:
 1. Local setup handler - called once per thread after global setup handler
 2. Loop handler - called in an infinite loop after setup handler was invoked (actual execution)
 
-## GPC params:
+## GPC params
 
 |       Name       | Offset |          Description           |
 |------------------|--------|--------------------------------|
