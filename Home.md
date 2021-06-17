@@ -14,7 +14,7 @@ GPC - General Purpose Compute Unit
 - 4 HW Threads.   
 - Supporting the RV32I/E ISA.  
 - continues local Memory for I_MEM, D_MEM and MMIO_CR  
-![image](https://github.com/amichai-bd/riscv-multi-core-lotr/blob/master/doc/GPC_4T_doc/RISCV_Arch.jpg?raw=true)
+<img src="https://user-images.githubusercontent.com/81635109/115972099-21096880-a555-11eb-9bff-8ff7f432a121.jpg" width="2000" height="400">
 ***
 
 ## RC - ring controller, Rout and Arbitrate requests  
