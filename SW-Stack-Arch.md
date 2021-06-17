@@ -83,11 +83,32 @@ Entry point flow is divided as follows:
 > TODO: how should reset be implemented?
 
 ## User code entry points
+```c
+/**
+ * Global setup entry point
+ *
+ * Invoked by a single thread on reset. Other threads are asleep
+ *
+ * @param gpc_params GPC parameters
+ */
+void gpc_global_setup(const gpc_params_t *gpc_params);
 
-Available entry points:
-1. Global setup handler - called once by one thread per core. Others wait for the handler to finish
-1. Local setup handler - called once per thread after global setup handler
-2. Loop handler - called in an infinite loop after setup handler was invoked (actual execution)
+/**
+ * Local setup entry point
+ *
+ * Executed once per thread after global setup
+ *
+ * @param gpc_params GPC parameters
+ */
+void gpc_local_setup(const gpc_params_t *gpc_params);
+
+/**
+ * Loop entry point: executed in an infinite loop after setup
+ *
+ * @param gpc_params GPC parameters
+ */
+void gpc_loop(const gpc_params_t *gpc_params);
+```
 
 ## GPC params
 
