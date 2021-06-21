@@ -123,3 +123,4 @@ void gpc_loop(const gpc_params_t *gpc_params);
 
 # Opens and future ideas
 * Current design seems broken: there is probably no way to guarantee that all threads will wait until global initialization is finished (there is no way to ensure that shared memory is initialized when all threads reach that point). Perhaps it requires a change in hardware (e.g. start only one thread per core and let it start the others when ready)
+* Application data after warm reset: currently D_MEM and I_MEM don't change on warm reset. This breaks global data that is initialized on load time (e.g. global variables, stuff from ".rodata"), because their modified values will remain instead of the expected initial values
