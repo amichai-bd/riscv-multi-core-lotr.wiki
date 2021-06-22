@@ -62,7 +62,7 @@ Invalid access (e.g. write to read-only, access non-existent CR, invalid bits) b
 |`170` `174` `178` `17c`| THREAD\<i\>_DFD_REG_DATA  | RO | Value of register `THREAD<i>_REG_ID`                           | `[31:0]`   | If Thread\<i\> is not in some Freeze State the value is garbage|
 |`180` `184` `188` `18c`| THREAD\<i\>_STACK_BASE_OFFSET | RW | The base Stack pointer Offset for Thread `i`               | `[15:0]`   |  |
 |`190` `194` `198` `19c`| THREAD\<i\>_TLS_BASE_OFFSET   | RW | The base Stack pointer Offset for Thread `i`               | `[15:0]`   |  |
-|`1a0` `1a4` `1a8` `1ac` | SCRATCHPAD\<i\> | RW | Scratchpad registers for software. Set to zero on reset | `[31:0]` | |
+|`200` `204` `208` `20c` | SCRATCHPAD\<i\> | RW | Scratchpad registers for software. Set to zero on reset | `[31:0]` | |
 
 
 
