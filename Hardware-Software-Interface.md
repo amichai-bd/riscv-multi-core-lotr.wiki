@@ -53,6 +53,7 @@ Invalid access (e.g. write to read-only, access non-existent CR, invalid bits) b
 | `14`                  | MY_SHARED_BASE_OFFSET     | RO | D_MEM shared Data region                                       | `[15:0]`   |           |
 | `18`                  | I_MEM_MSB                 | RO | Number of bits required to Instruction Memory                  | `[7:0] MEMORY_OFFSET_BITS`    | `MEMORY_OFFSET_BITS` indicates the number of bits in D_MEM/I_MEM offset          |
 | `20`                  | D_MEM_MSB                 | RO | Number of bits required for Data Memory                        | `[7:0] MEMORY_OFFSET_BITS`    | `MEMORY_OFFSET_BITS` indicates the number of bits in D_MEM/I_MEM offset          |
+| `24`                  | SUPPORTED_ARCH      | RO | what RISCV extensions are supported                        | `[7:0]`    |  FIXME - assign bit to extension   |
 |`110` `114` `118` `11c`| THREAD\<i\>_STATUS        | RO | Freeze,Running,Reset,Exception,Stall(LoadFromFarMem)           | `[7:0]`    | 0=Freeze, 1=Running, 2=Reset, 3=Freeze&Reset, 4=Freeze&Exception, 5=Running&Exception 6=Stall(LoadFromFarMem)    |
 |`120` `124` `128` `12c`| THREAD\<i\>_EXCEPTION_CODE| RO | see Exception code Table                                       | `[31:0]`   | Each bit will be a Exception event - in case the exception event is non-distructive multiple Exception may be set|
 |`130` `134` `138` `13c`| THREAD\<i\>_PC            | RO | PC of thread `i`                                               | `[31:0]`   |           |
